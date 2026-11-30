@@ -52,7 +52,7 @@ export default function RemoveBgAlternative() {
           </p>
 
           <div className="bg-accent/5 border border-accent/30 rounded-xl p-5 mb-6 not-prose">
-            <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated November 2026 — 2 weeks to shutdown</p>
+            <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Closes tomorrow — December 1, 2026, 9:00am CET</p>
             <ul className="text-sm text-sub space-y-2">
               <li><span className="font-semibold text-ink">Nov 13:</span> remove.bg still processes images normally. Credits still work. If you have a backlog, this is the week to burn it down — queues and support response degrade in the final days before a shutdown.</li>
               <li><span className="font-semibold text-ink">Deadline math:</span> credits expire with no refund on Dec 1. A 1,000-image backlog at Pay-As-You-Go rates is roughly $70–200 of credit value that vanishes at 9:00 CET.</li>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BackgroundRemoverTool from "@/components/BackgroundRemoverTool";
 import CompareSlider from "@/components/CompareSlider";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import { REMOVE_BG_PAGE_UPDATED } from "@/lib/removeBgMigrationDate";
 
 export const metadata: Metadata = {
   title: "Free Bulk Background Remover — No Signup | BatchBG",
@@ -725,7 +726,7 @@ export default function Home() {
             <p className="text-sm text-sub">We tested 8 popular tools on 50 product photos. Real speed benchmarks, quality comparisons, and pricing breakdowns.</p>
           </a>
           <a href="/blog/remove-bg-shutting-down-migration/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
-            <p className="text-sm text-sub mb-2">Updated November 13, 2026 · 6 min read</p>
+            <p className="text-sm text-sub mb-2">Updated {REMOVE_BG_PAGE_UPDATED} · 6 min read</p>
             <h3 className="font-heading font-semibold text-lg text-ink mb-2">remove.bg Shutting Down: Your Complete Migration Guide</h3>
             <p className="text-sm text-sub">remove.bg is closing December 1, 2026. How to migrate your workflow to free alternatives with zero downtime.</p>
           </a>

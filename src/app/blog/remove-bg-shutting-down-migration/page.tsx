@@ -117,7 +117,7 @@ export default function RemoveBgMigration() {
 
       <div className="prose prose-gray max-w-none">
               <div className="bg-accent/5 border border-accent/30 rounded-xl p-5 mb-8">
-        <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated November 13, 2026 — 18 days to shutdown</p>
+        <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated November 30, 2026 — 1 day to shutdown</p>
         <p className="text-sm text-sub">remove.bg is still fully operational today, and credits still process normally. The FAQ now states verbatim: &ldquo;The standalone website will no longer be available from 1 December 2026 at 9:00am CET.&rdquo; If you hold Pay-As-You-Go credits, spend them this week — support and processing capacity typically degrade in the final days. The checklist below is ordered so the highest-loss steps come first.</p>
       </div>
 <h2 className="font-heading text-2xl font-bold text-ink mb-4">What Is Happening</h2>
