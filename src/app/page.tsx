@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BackgroundRemoverTool from "@/components/BackgroundRemoverTool";
 import CompareSlider from "@/components/CompareSlider";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import { REMOVE_BG_PAGE_UPDATED } from "@/lib/removeBgMigrationDate";
 
 export const metadata: Metadata = {
   title: "Free Bulk Background Remover — No Signup | BatchBG",
@@ -90,7 +91,7 @@ export default function Home() {
               { "@type": "Question", name: "Are my images uploaded to a server?", acceptedAnswer: { "@type": "Answer", text: "No. All processing happens locally in your browser using ONNX Runtime Web (WebAssembly). Your images never leave your device — not to our servers, not to any third party." } },
               { "@type": "Question", name: "Is it really free? No watermarks?", acceptedAnswer: { "@type": "Answer", text: "Yes, completely free with no watermarks, no sign-up, and no per-image charges. Batch processing will always be free. There are no hidden limits, no trial periods, and no premium tier gating basic features." } },
               { "@type": "Question", name: "What image formats are supported?", acceptedAnswer: { "@type": "Answer", text: "Input: JPG, JPEG, PNG, and WebP. Output is always PNG with a transparent alpha channel. You can also choose a solid white background for marketplace compliance." } },
-              { "@type": "Question", name: "How does this compare to remove.bg?", acceptedAnswer: { "@type": "Answer", text: "BatchBG is free and unlimited, while remove.bg charges $0.90–$1.99 per image and is shutting down December 1, 2026. We process everything locally — no uploads needed, no credits to buy." } },
+              { "@type": "Question", name: "How does this compare to remove.bg?", acceptedAnswer: { "@type": "Answer", text: "BatchBG is free and unlimited, while remove.bg charged $0.90–$1.99 per image and shut down on December 1, 2026. We process everything locally — no uploads needed, no credits to buy." } },
               { "@type": "Question", name: "Can I use the results commercially?", acceptedAnswer: { "@type": "Answer", text: "Yes. All processed images are yours to use however you like — Amazon listings, Etsy shops, Shopify stores, print-on-demand, marketing materials, client deliverables. There are no licensing restrictions on the output." } },
             ],
           }),
@@ -115,7 +116,7 @@ export default function Home() {
             unlimited, no signup. A free bulk background remover that handles
             hundreds of images in one queue — 100% in your browser.
           </p>
-          <p className="text-xs text-sub mt-2">Last updated: November 2026 · By BatchBG Team</p>
+          <p className="text-xs text-sub mt-2">Last updated: December 2026 · By BatchBG Team</p>
 
           <div className="mt-8">
             <BackgroundRemoverTool />
@@ -624,10 +625,7 @@ export default function Home() {
               remove.bg Alternative
             </h3>
             <p className="text-body text-sm mb-3">
-              remove.bg shuts down Dec 1, 2026. After that date the standalone site closes and
-              background removal is consolidated into Canva Pro, with API users
-              directed to Leonardo.ai — so existing API integrations still need a
-              code change. BatchBG is the free, unlimited
+              remove.bg shut down on Dec 1, 2026. The standalone site has closed and background removal is now consolidated into Canva Pro, with API users directed to Leonardo.ai — existing API integrations still need a code change. BatchBG is the free, unlimited
               replacement that runs entirely in your browser — no credits, no
               API keys, no vendor lock-in.
             </p>
@@ -725,9 +723,9 @@ export default function Home() {
             <p className="text-sm text-sub">We tested 8 popular tools on 50 product photos. Real speed benchmarks, quality comparisons, and pricing breakdowns.</p>
           </a>
           <a href="/blog/remove-bg-shutting-down-migration/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
-            <p className="text-sm text-sub mb-2">Updated November 13, 2026 · 6 min read</p>
+            <p className="text-sm text-sub mb-2">Updated {REMOVE_BG_PAGE_UPDATED} · 6 min read</p>
             <h3 className="font-heading font-semibold text-lg text-ink mb-2">remove.bg Shutting Down: Your Complete Migration Guide</h3>
-            <p className="text-sm text-sub">remove.bg is closing December 1, 2026. How to migrate your workflow to free alternatives with zero downtime.</p>
+            <p className="text-sm text-sub">remove.bg closed December 1, 2026. How to migrate your workflow to free alternatives with zero downtime.</p>
           </a>
           <a href="/blog/amazon-image-rejected/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
             <p className="text-sm text-sub mb-2">October 9, 2026 · 7 min read</p>
@@ -766,7 +764,7 @@ export default function Home() {
             },
             {
               q: "How does this compare to remove.bg?",
-              a: "BatchBG is free and unlimited, while remove.bg charges $0.90–$1.99 per image and is shutting down December 1, 2026. We process everything locally — no uploads needed, no credits to buy. Both tools use AI segmentation, but BatchBG runs the model in your browser via WebAssembly instead of on remote servers.",
+              a: "BatchBG is free and unlimited, while remove.bg charged $0.90–$1.99 per image and shut down on December 1, 2026. We process everything locally — no uploads needed, no credits to buy. Both tools use AI segmentation, but BatchBG runs the model in your browser via WebAssembly instead of on remote servers.",
             },
             {
               q: "Can I use the results commercially?",

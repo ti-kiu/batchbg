@@ -6,13 +6,13 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata: Metadata = {
   title: "remove.bg Alternative — Free, Unlimited, No Shutdown | BatchBG",
   description:
-    "remove.bg is shutting down December 1, 2026. BatchBG is the free alternative: unlimited background removal, 100% local, no per-image charges, no credits.",
+    "remove.bg shut down on December 1, 2026. BatchBG is the free alternative: unlimited background removal, 100% local, no per-image charges, no credits.",
   keywords:
     "remove.bg alternative, remove bg alternative, free alternative to remove.bg, remove.bg shutting down, remove bg bulk free, remove background bulk free",
   alternates: { canonical: "https://batchbg.com/remove-bg-alternative/" },
   openGraph: {
     title: "remove.bg Alternative — Free, Unlimited, No Shutdown",
-    description: "remove.bg is shutting down December 1, 2026. Switch to BatchBG: free, unlimited, local.",
+    description: "remove.bg shut down on December 1, 2026. Switch to BatchBG: free, unlimited, local.",
     url: "https://batchbg.com/remove-bg-alternative/",
   },
 };
@@ -27,7 +27,7 @@ export default function RemoveBgAlternative() {
             remove.bg Alternative
           </h1>
           <p className="text-sub text-lg max-w-2xl mx-auto">
-            remove.bg is closing its standalone service. BatchBG is the free, unlimited alternative — no credits, no per-image charges, no shutdown date.
+            remove.bg closed its standalone service on December 1, 2026. BatchBG is the free, unlimited alternative — no credits, no per-image charges, no shutdown date.
           </p>
         </div>
         <div className="flex justify-center gap-3 mb-6 flex-wrap">
@@ -39,20 +39,21 @@ export default function RemoveBgAlternative() {
           <CompareSlider beforeSrc="/demo/portrait-before.jpg" afterSrc="/demo/portrait-after.jpg" />
         </div>
         <BackgroundRemoverTool config={{ mode: "quick", defaultBg: "transparent" }} />
+        <p className="text-center text-xs text-sub mt-4"><a href="/blog/remove-bg-shutting-down-migration/" className="text-accent hover:underline">Read our full migration guide</a></p>
       </section>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <article className="prose prose-gray max-w-none">
-          <h2 className="font-heading text-2xl font-bold text-ink mb-4">remove.bg Is Shutting Down — What You Need to Know</h2>
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4">remove.bg Shut Down — What You Need to Know</h2>
           <p className="text-sub leading-relaxed mb-4">
-            On December 1, 2026 at 9:00 CET, remove.bg will shut down its standalone website. The service — which by widely cited industry estimates processed around 10 million images per month — is being absorbed into Canva&apos;s ecosystem. Any unused Pay-As-You-Go credits will expire on that date. API endpoints are being redirected to Leonardo.ai, which uses a different request format and credit-based pricing model.
+            On December 1, 2026 at 9:00 CET, remove.bg shut down its standalone website. The service — which by widely cited industry estimates processed around 10 million images per month — has been absorbed into Canva&apos;s ecosystem. Any unused Pay-As-You-Go credits expired on that date. API endpoints were redirected to Leonardo.ai, which uses a different request format and credit-based pricing model.
           </p>
           <p className="text-sub leading-relaxed mb-4">
             remove.bg&apos;s own FAQ states it directly: &ldquo;The standalone website will no longer be available from 1 December 2026 at 9:00am CET.&rdquo; Feature work moves into Canva (Pro plan only), and the public API is handed to Leonardo.ai — meaning the pricing model and request format you integrated against will not survive the migration either way.
           </p>
 
           <div className="bg-accent/5 border border-accent/30 rounded-xl p-5 mb-6 not-prose">
-            <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated November 2026 — 2 weeks to shutdown</p>
+            <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Shut down December 1, 2026, 9:00am CET</p>
             <ul className="text-sm text-sub space-y-2">
               <li><span className="font-semibold text-ink">Nov 13:</span> remove.bg still processes images normally. Credits still work. If you have a backlog, this is the week to burn it down — queues and support response degrade in the final days before a shutdown.</li>
               <li><span className="font-semibold text-ink">Deadline math:</span> credits expire with no refund on Dec 1. A 1,000-image backlog at Pay-As-You-Go rates is roughly $70–200 of credit value that vanishes at 9:00 CET.</li>
@@ -64,9 +65,9 @@ export default function RemoveBgAlternative() {
           <h3 className="font-heading text-xl font-semibold text-ink mb-3 mt-8">What Happens to Your remove.bg Account?</h3>
           <ul className="text-sub text-sm space-y-2 mb-4">
             <li><span className="font-semibold text-ink">Unused credits:</span> Expire December 1, 2026. No refunds. Process your backlog now or lose the balance.</li>
-            <li><span className="font-semibold text-ink">API integrations:</span> Will stop responding on December 1. All endpoints return HTTP 410 Gone after shutdown.</li>
-            <li><span className="font-semibold text-ink">Desktop/mobile apps:</span> Will be discontinued and removed from app stores.</li>
-            <li><span className="font-semibold text-ink">Photoshop plugin:</span> Will be discontinued. Adobe is directing users to its own Firefly-based removal tool.</li>
+            <li><span className="font-semibold text-ink">API integrations:</span> Stopped responding on December 1. All endpoints return HTTP 410 Gone after shutdown.</li>
+            <li><span className="font-semibold text-ink">Desktop/mobile apps:</span> Discontinued and removed from app stores.</li>
+            <li><span className="font-semibold text-ink">Photoshop plugin:</span> Discontinued. Adobe is directing users to its own Firefly-based removal tool.</li>
             <li><span className="font-semibold text-ink">Background removal feature:</span> Continues inside Canva (requires Canva Pro at $14.99/month). No batch processing. No API.</li>
           </ul>
 
@@ -203,7 +204,7 @@ export default function RemoveBgAlternative() {
           <div className="space-y-4">
             {[
               { q: "Is BatchBG really a replacement for remove.bg?", a: "Yes. BatchBG offers the same core feature — AI background removal — but runs locally in your browser instead of on remote servers. It is free, unlimited, and has no shutdown risk because there is no server to turn off." },
-              { q: "Why is remove.bg shutting down?", a: "Canva acquired remove.bg in 2021 and is consolidating all background removal into the Canva platform. The standalone website, apps, and API are being discontinued. Background removal continues inside Canva Pro ($14.99/month) without batch or API support." },
+              { q: "Why did remove.bg shut down?", a: "Canva acquired remove.bg in 2021 and is consolidating all background removal into the Canva platform. The standalone website, apps, and API are being discontinued. Background removal continues inside Canva Pro ($14.99/month) without batch or API support." },
               { q: "Can I migrate my remove.bg API integration?", a: "A drop-in API compatible with remove.bg\'s v1.0 format is in planning, but it is not live and has no committed release date - do not build your December migration around it. Plan on Leonardo.ai code changes or the local in-browser route, both of which work today." },
               { q: "Is the quality comparable to remove.bg?", a: "BatchBG uses u2netp for instant processing (comparable to remove.bg standard) and BiRefNet for HD mode (comparable to remove.bg HD). Both run locally. In our tests, BiRefNet produces equivalent or better edge quality on product photography." },
               { q: "Will BatchBG ever charge per image?", a: "No. Batch processing is free and unlimited by design — it runs on your device, so there is no server cost to pass on. Optional Pro features (API access, team presets, custom models) may be added later as paid upgrades, but core batch processing stays free." },
@@ -226,7 +227,7 @@ export default function RemoveBgAlternative() {
             "@type": "FAQPage",
             mainEntity: [
               { "@type": "Question", name: "Is BatchBG really a replacement for remove.bg?", acceptedAnswer: { "@type": "Answer", text: "Yes. BatchBG offers the same core feature — AI background removal — but runs locally in your browser instead of on remote servers. It is free, unlimited, and has no shutdown risk." } },
-              { "@type": "Question", name: "Why is remove.bg shutting down?", acceptedAnswer: { "@type": "Answer", text: "Canva acquired remove.bg in 2021 and is consolidating all background removal into the Canva platform. The standalone website, apps, and API are being discontinued on December 1, 2026." } },
+              { "@type": "Question", name: "Why did remove.bg shut down?", acceptedAnswer: { "@type": "Answer", text: "Canva acquired remove.bg in 2021 and is consolidating all background removal into the Canva platform. The standalone website, apps, and API are being discontinued on December 1, 2026." } },
               { "@type": "Question", name: "Can I migrate my remove.bg API integration?", acceptedAnswer: { "@type": "Answer", text: "A drop-in API compatible with remove.bg\'s v1.0 format is in planning but not live yet, with no committed release date." } },
               { "@type": "Question", name: "Is the quality comparable to remove.bg?", acceptedAnswer: { "@type": "Answer", text: "BatchBG uses u2netp for instant processing (comparable to remove.bg standard) and BiRefNet for HD mode (comparable to remove.bg HD). Both run locally." } },
               { "@type": "Question", name: "Will BatchBG ever charge per image?", acceptedAnswer: { "@type": "Answer", text: "No. Batch processing is free and unlimited by design — it runs on your device, so there is no server cost to pass on." } },
