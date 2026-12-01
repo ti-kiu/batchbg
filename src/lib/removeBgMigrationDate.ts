@@ -9,5 +9,5 @@
 /** The remove.bg shutdown date, in long human form. */
 export const REMOVE_BG_SHUTDOWN_DATE = "December 1, 2026";
 
-/** The date this migration content was last reviewed/updated (工单 4: 2026-11-30). */
-export const REMOVE_BG_PAGE_UPDATED = "November 30, 2026";
+/** The date this migration content was last reviewed/updated (工单 5: 2026-12-01). */
+export const REMOVE_BG_PAGE_UPDATED = "December 1, 2026";
