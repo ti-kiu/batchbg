@@ -43,7 +43,7 @@ export default function BulkBackgroundRemover() {
         <article className="prose prose-gray max-w-none">
           <h2 className="font-heading text-2xl font-bold text-ink mb-4">Short answer: how do you remove backgrounds in bulk for free?</h2>
           <p className="text-sub leading-relaxed mb-4">
-            Use a tool where the AI model runs on your own device instead of a server. That single architectural choice removes every limit that makes bulk background removal expensive elsewhere: per-image credits, batch-size caps, and signup walls. BatchBG loads an ONNX segmentation model into your browser once (~30 MB), then processes every image you queue locally. Whether you remove backgrounds from 10 images or 5,000, the cost is $0 and nothing is uploaded. Drop files in, click once, download a ZIP.
+            Use a <a href="/" className="text-accent hover:underline">bulk background remover</a> where the AI model runs on your own device instead of a server. That single architectural choice removes every limit that makes bulk background removal expensive elsewhere: per-image credits, batch-size caps, and signup walls. BatchBG loads an ONNX segmentation model into your browser once (~30 MB), then processes every image you queue locally. Whether you remove backgrounds from 10 images or 5,000, the cost is $0 and nothing is uploaded. Drop files in, click once, download a ZIP.
           </p>
 
           <h3 className="font-heading text-xl font-semibold text-ink mb-3 mt-8">Why Most "Bulk" Background Removers Aren't Really Bulk</h3>

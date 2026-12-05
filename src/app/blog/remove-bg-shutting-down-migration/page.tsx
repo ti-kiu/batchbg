@@ -3,15 +3,13 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "remove.bg Shutting Down: Migration Guide & Alternatives (Dec 2026) | BatchBG",
-  description:
-    "remove.bg shuts down December 1, 2026. Complete migration checklist: save your credits, export your history, switch to a free alternative. API migration guide included.",
+  description: "remove.bg shut down December 1, 2026.",
   keywords:
     "remove.bg shutting down, remove bg migration, remove.bg alternative 2026, remove.bg API migration",
   alternates: { canonical: "https://batchbg.com/blog/remove-bg-shutting-down-migration/" },
   openGraph: {
     title: "remove.bg Shutting Down: Migration Guide & Alternatives (Dec 2026)",
-    description:
-      "remove.bg shuts down December 1, 2026. Complete migration checklist: save your credits, export your history, switch to a free alternative.",
+    description: "remove.bg shut down December 1, 2026.",
     url: "https://batchbg.com/blog/remove-bg-shutting-down-migration/",
     siteName: "BatchBG",
     type: "article",
@@ -30,11 +28,11 @@ export default function RemoveBgMigration() {
             "@context": "https://schema.org",
             "@type": "Article",
             headline: "remove.bg Shutting Down: Your Complete Migration Guide",
-            description: "remove.bg is closing December 1, 2026. Here's how to migrate your workflow to free alternatives — with zero downtime.",
+            description: "remove.bg shut down December 1, 2026.",
             author: { "@type": "Organization", name: "BatchBG", url: "https://batchbg.com" },
             publisher: { "@type": "Organization", name: "BatchBG", url: "https://batchbg.com" },
             datePublished: "2026-09-18",
-            dateModified: "2026-09-19",
+            dateModified: "2026-12-05",
             url: "https://batchbg.com/blog/remove-bg-shutting-down-migration/",
             mainEntityOfPage: "https://batchbg.com/blog/remove-bg-shutting-down-migration/",
           }),
@@ -49,10 +47,10 @@ export default function RemoveBgMigration() {
             mainEntity: [
               {
                 "@type": "Question",
-                name: "When exactly does remove.bg shut down?",
+                name: "When did remove.bg shut down?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "December 1, 2026 at 9:00 CET. After that, the website, API, desktop apps, mobile apps, and Photoshop plugin all stop functioning. Any unused credits expire with no refund.",
+                  text: "The standalone website closed December 1, 2026 at 9:00 CET and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Unused credits were set to expire with no refund.",
                 },
               },
               {
@@ -60,7 +58,7 @@ export default function RemoveBgMigration() {
                 name: "Will my remove.bg account data be deleted?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes. All processed images stored on remove.bg's servers will be deleted after shutdown. Export your processing history before December 1 using Dashboard → History → Download All.",
+                  text: "remove.bg said processed images stored on its servers would be deleted after shutdown, with no recovery option. The export path before December 1 was Dashboard → History → Download All.",
                 },
               },
               {
@@ -68,7 +66,7 @@ export default function RemoveBgMigration() {
                 name: "Can I get a refund for unused credits?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. remove.bg's terms state that unused credits expire on the shutdown date with no refund. Process your backlog before December 1 to maximize the value of credits you've already paid for.",
+                  text: "No. remove.bg's terms said unused credits expire on the shutdown date with no refund, and that date — December 1, 2026 — has passed. The way to use credits already paid for was to process the backlog before December 1.",
                 },
               },
               {
@@ -84,7 +82,7 @@ export default function RemoveBgMigration() {
                 name: "Will the remove.bg API keep working after shutdown?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "No. All API endpoints (api.remove.bg/v1.0/removebg) will return HTTP 410 Gone after December 1, 2026. Canva is directing API users to Leonardo.ai, which uses a different request format and pricing model.",
+                  text: "The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Canva is directing API users to Leonardo.Ai, which uses a different request format and pricing model.",
                 },
               },
               {
@@ -92,7 +90,7 @@ export default function RemoveBgMigration() {
                 name: "What is the fastest way to migrate 1,000+ images?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Use your remaining remove.bg credits to process queued images now. For ongoing work, switch to BatchBG — it handles unlimited batch sizes with no per-image cost. Upload your folder, select background mode, click once, download a ZIP.",
+                  text: "Before December 1, the fastest path for a queued backlog was to spend remaining remove.bg credits. For ongoing work, switch to BatchBG — it handles unlimited batch sizes with no per-image cost. Upload your folder, select background mode, click once, download a ZIP.",
                 },
               },
             ],
@@ -101,7 +99,7 @@ export default function RemoveBgMigration() {
       />
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 bg-error-bg text-error px-3 py-1.5 rounded-full text-sm font-medium mb-3">
-          ⚠ Time-Sensitive — Deadline: December 1, 2026
+          Shutdown: December 1, 2026
         </div>
         <p className="text-sub text-sm mb-2">September 18, 2026 · 6 min read</p>
         <div className="mb-6 rounded-xl overflow-hidden">
@@ -111,35 +109,35 @@ export default function RemoveBgMigration() {
           remove.bg Shutting Down: Your Complete Migration Guide
         </h1>
         <p className="text-sub text-lg leading-relaxed">
-          remove.bg&apos;s standalone website closes December 1, 2026 at 9:00 CET. Here is everything you need to do before that date — plus free alternatives that work today.
+          remove.bg&apos;s standalone website closed December 1, 2026 at 9:00 CET. Here is everything you needed to do before that date — plus free alternatives that work today.
         </p>
       </div>
 
       <div className="prose prose-gray max-w-none">
               <div className="bg-accent/5 border border-accent/30 rounded-xl p-5 mb-8">
-        <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated November 13, 2026 — 18 days to shutdown</p>
-        <p className="text-sm text-sub">remove.bg is still fully operational today, and credits still process normally. The FAQ now states verbatim: &ldquo;The standalone website will no longer be available from 1 December 2026 at 9:00am CET.&rdquo; If you hold Pay-As-You-Go credits, spend them this week — support and processing capacity typically degrade in the final days. The checklist below is ordered so the highest-loss steps come first.</p>
+        <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated December 5, 2026</p>
+        <p className="text-sm text-sub">remove.bg shut down on December 1, 2026. The FAQ stated verbatim: &ldquo;The standalone website will no longer be available from 1 December 2026 at 9:00am CET.&rdquo; The checklist below is ordered so the highest-loss steps come first.</p>
       </div>
 <h2 className="font-heading text-2xl font-bold text-ink mb-4">What Is Happening</h2>
         <p className="text-sub leading-relaxed mb-4">
-          Canva, which acquired remove.bg in 2021, is consolidating all background removal into the Canva ecosystem. The standalone remove.bg website, desktop apps, mobile apps, Photoshop plugin, and API will all stop functioning on December 1, 2026. Background removal will continue as a feature inside Canva Pro ($14.99/month), but without batch processing, API access, or the per-image pricing model that made remove.bg popular with developers and high-volume sellers.
+          Canva, which acquired remove.bg in 2021, is consolidating all background removal into the Canva ecosystem. The standalone remove.bg website shut down on December 1, 2026 and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. Background removal continues as a feature inside Canva Pro ($14.99/month), but without batch processing, API access, or the per-image pricing model that made remove.bg popular with developers and high-volume sellers.
         </p>
         <p className="text-sub leading-relaxed mb-4">
-          By widely cited industry estimates, remove.bg processed around 10 million images per month — whichever exact figure you use, the migration wave is large. If you rely on remove.bg for any part of your workflow, you need a plan before December 1.
+          By widely cited industry estimates, remove.bg processed around 10 million images per month — whichever exact figure you use, the migration wave is large. If you relied on remove.bg for any part of your workflow, the plan had to be in place before December 1.
         </p>
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">Migration Checklist</h2>
         <p className="text-sub leading-relaxed mb-4">
-          Work through this list in order. Items marked URGENT should be completed this week:
+          Work through this list in order. Items marked URGENT were the ones to complete in the final week before shutdown:
         </p>
         <div className="space-y-4 mb-8">
           {[
-            { priority: "URGENT", title: "Use remaining credits", desc: "Any unused Pay-As-You-Go credits expire on December 1. There is no refund, no transfer, no grace period. Log into your remove.bg dashboard and process your backlog now. If you have 500+ credits remaining, start a batch processing session today." },
-            { priority: "URGENT", title: "Export your processing history", desc: "Download any images you have processed and stored on remove.bg's servers. Go to your Dashboard → History → Download All. These files will be permanently deleted after shutdown with no recovery option." },
-            { priority: "URGENT", title: "Cancel auto-renewal", desc: "If you have a subscription plan (not pay-as-you-go), cancel auto-renewal immediately. remove.bg's billing system may charge you for a full month even if the service shuts down mid-cycle. Check your Stripe or PayPal recurring payments." },
-            { priority: "HIGH", title: "Test an alternative tool", desc: "Do not wait until December 1. Test BatchBG or another tool now with a sample batch of 20–30 images so you know the workflow, quality, and speed before you depend on it. Switching under deadline pressure leads to mistakes." },
-            { priority: "HIGH", title: "Update API integrations", desc: "If you use the remove.bg API (api.remove.bg/v1.0/removebg) in scripts, e-commerce platforms, or CI/CD pipelines, update them before December 1. After shutdown, all endpoints return HTTP 410 Gone. See the API migration section below for code changes." },
-            { priority: "MEDIUM", title: "Inform your team", desc: "If multiple people in your organization use remove.bg — designers, photographers, listing managers — make sure everyone knows the shutdown date and the replacement tool. Document the new workflow in your internal wiki." },
+            { priority: "URGENT", title: "Use remaining credits", desc: "Any unused Pay-As-You-Go credits were set to expire on December 1, with no refund, no transfer, and no grace period. The move before that date was to log into the remove.bg dashboard and process the backlog. A balance of 500+ credits was worth a batch session in the final days." },
+            { priority: "URGENT", title: "Export your processing history", desc: "The step before December 1 was to download images processed and stored on remove.bg's servers via Dashboard → History → Download All. remove.bg said these files would be permanently deleted after shutdown, with no recovery option." },
+            { priority: "URGENT", title: "Cancel auto-renewal", desc: "If you had a subscription plan (not pay-as-you-go), the move was to cancel auto-renewal before December 1. remove.bg's billing system may charge you for a full month even if the service shut down mid-cycle. Check your Stripe or PayPal recurring payments." },
+            { priority: "HIGH", title: "Test an alternative tool", desc: "This step was not something to leave until December 1. Testing BatchBG or another tool with a sample batch of 20–30 images showed the workflow, quality, and speed before you depended on it. Switching under deadline pressure leads to mistakes." },
+            { priority: "HIGH", title: "Update API integrations", desc: "If you use the remove.bg API (api.remove.bg/v1.0/removebg) in scripts, e-commerce platforms, or CI/CD pipelines, the plan was to update them before December 1. The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. See the API migration section below for code changes." },
+            { priority: "MEDIUM", title: "Inform your team", desc: "If multiple people in your organization used remove.bg — designers, photographers, listing managers — the shutdown date has passed and everyone needs the replacement tool. Document the new workflow in your internal wiki." },
             { priority: "MEDIUM", title: "Update bookmarks and documentation", desc: "Replace remove.bg bookmarks with your new tool. Update any internal SOPs, onboarding docs, or training materials that reference remove.bg." },
           ].map((item, i) => (
             <div key={i} className="bg-card rounded-xl border border-line p-5 flex gap-4">
@@ -156,7 +154,7 @@ export default function RemoveBgMigration() {
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4">For API Users</h2>
         <p className="text-sub leading-relaxed mb-4">
-          remove.bg&apos;s API endpoints (api.remove.bg/v1.0/removebg) will stop responding on December 1. Canva is directing API users to Leonardo.ai, which uses a different request format, different authentication (API key vs OAuth), and a credit-based pricing model. Leonardo.ai is not a drop-in replacement — your code will need significant changes.
+          The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Canva is directing API users to Leonardo.Ai, which uses a different request format, different authentication (API key vs OAuth), and a credit-based pricing model. Leonardo.Ai is not a drop-in replacement — your code will need significant changes.
         </p>
         <p className="text-sub leading-relaxed mb-4">
           If you need a drop-in replacement, we are building a compatible API that accepts the same request format. Here is what your current remove.bg API call looks like and what changes:
@@ -234,8 +232,8 @@ curl -H "X-Api-Key: YOUR_KEY" \\
           {[
             { date: "September 2026", event: "remove.bg announces shutdown. Users begin searching for alternatives." },
             { date: "October 2026", event: "Last month to test alternatives and validate output quality against your existing workflow." },
-            { date: "November 2026", event: "Final month. Use remaining credits. Export processing history. Update all API integrations." },
-            { date: "December 1, 2026", event: "Shutdown at 9:00 CET. Website, API, apps, and plugin all stop. Credits expire. Data deleted." },
+            { date: "November 2026", event: "Final month before shutdown. Remaining credits, processing history, and API integrations were the priorities." },
+            { date: "December 1, 2026", event: "Shutdown at 9:00 CET. The standalone website shut down and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone." },
             { date: "Q1 2027", event: "Canva fully integrates background removal into Canva Pro. No standalone option." },
           ].map((item, i) => (
             <div key={i} className="bg-card rounded-xl border border-line p-4 flex gap-4">
@@ -258,12 +256,12 @@ curl -H "X-Api-Key: YOUR_KEY" \\
         <h2 className="font-heading text-2xl font-bold text-ink mb-6 mt-12">Frequently Asked Questions</h2>
         <div className="space-y-4">
           {[
-            { q: "When exactly does remove.bg shut down?", a: "December 1, 2026 at 9:00 CET. After that, the website, API, desktop apps, mobile apps, and Photoshop plugin all stop functioning. Any unused credits expire with no refund." },
-            { q: "Will my remove.bg account data be deleted?", a: "Yes. All processed images stored on remove.bg's servers will be deleted after shutdown. Export your processing history before December 1 using Dashboard → History → Download All." },
-            { q: "Can I get a refund for unused credits?", a: "No. remove.bg's terms state that unused credits expire on the shutdown date with no refund. Process your backlog before December 1 to maximize the value of credits you've already paid for." },
+            { q: "When did remove.bg shut down?", a: "The standalone website closed December 1, 2026 at 9:00 CET and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Unused credits were set to expire with no refund." },
+            { q: "Will my remove.bg account data be deleted?", a: "remove.bg said processed images stored on its servers would be deleted after shutdown, with no recovery option. The export path before December 1 was Dashboard → History → Download All." },
+            { q: "Can I get a refund for unused credits?", a: "No. remove.bg's terms said unused credits expire on the shutdown date with no refund, and that date — December 1, 2026 — has passed. The way to use credits already paid for was to process the backlog before December 1." },
             { q: "Is Canva's built-in background remover a good replacement?", a: "It works for single images if you already pay for Canva Pro ($14.99/month). However, it has no BATCH_PROCESSING_LINK, no API access, and requires uploading images to Canva's servers. For bulk workflows, BatchBG is a better fit." },
-            { q: "Will the remove.bg API keep working after shutdown?", a: "No. All API endpoints (api.remove.bg/v1.0/removebg) will return HTTP 410 Gone after December 1, 2026. Canva is directing API users to Leonardo.ai, which uses a different request format and pricing model." },
-            { q: "What is the fastest way to migrate 1,000+ images?", a: "Use your remaining remove.bg credits to process queued images now. For ongoing work, switch to BatchBG — it handles unlimited batch sizes with no per-image cost. Upload your folder, select background mode, click once, download a ZIP." },
+            { q: "Will the remove.bg API keep working after shutdown?", a: "The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Canva is directing API users to Leonardo.Ai, which uses a different request format and pricing model." },
+            { q: "What is the fastest way to migrate 1,000+ images?", a: "Before December 1, the fastest path for a queued backlog was to spend remaining remove.bg credits. For ongoing work, switch to BatchBG — it handles unlimited batch sizes with no per-image cost. Upload your folder, select background mode, click once, download a ZIP." },
           ].map((faq, i) => (
             <details key={i} className="bg-card rounded-xl border border-line p-5 group">
               <summary className="font-heading font-semibold text-ink cursor-pointer list-none flex items-center justify-between">

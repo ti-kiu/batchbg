@@ -68,7 +68,7 @@ export default function BulkBackgroundChanger() {
             author: { "@type": "Organization", name: "BatchBG", url: "https://batchbg.com" },
             publisher: { "@type": "Organization", name: "BatchBG", url: "https://batchbg.com" },
             datePublished: "2026-10-30",
-            dateModified: "2026-10-30",
+            dateModified: "2026-12-05",
             url: "https://batchbg.com/bulk-background-changer/",
           }),
         }}
@@ -93,7 +93,7 @@ export default function BulkBackgroundChanger() {
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h2 className="font-heading text-2xl font-bold text-ink mb-4">The answer, before the philosophy</h2>
         <p className="text-sub leading-relaxed mb-4">
-          &ldquo;Change background color&rdquo; tools are almost all single-image editors: upload one photo, pick one color, download, repeat — 300 times for a catalog. The bulk version of the same job is mechanically two steps, not one: <strong className="text-ink">(1) segment the product from its current background, (2) composite the cutout onto a new solid color</strong>. Once the segmentation mask exists, swapping colors is a canvas fill — free and instant. Everything below follows from that: if a tool charges per recolor, it is charging you for the mask, and the mask only has to be made once.
+          &ldquo;Change background color&rdquo; tools are almost all single-image editors: upload one photo, pick one color, download, repeat — 300 times for a catalog. A <a href="/" className="text-accent underline">bulk background remover</a> is the first half of that job. The bulk version is mechanically two steps, not one: <strong className="text-ink">(1) segment the product from its current background, (2) composite the cutout onto a new solid color</strong>. Once the segmentation mask exists, swapping colors is a canvas fill — free and instant. Everything below follows from that: if a tool charges per recolor, it is charging you for the mask, and the mask only has to be made once.
         </p>
         <p className="text-sub leading-relaxed mb-4">
           The studio mode above builds the mask locally with an in-browser ONNX model, then renders each image over your chosen variant colors — <code className="text-ink bg-card px-1.5 py-0.5 rounded">Pure white #FFFFFF</code>, <code className="text-ink bg-card px-1.5 py-0.5 rounded">Black #111111</code>, <code className="text-ink bg-card px-1.5 py-0.5 rounded">Warm studio #ECE7DF</code>, <code className="text-ink bg-card px-1.5 py-0.5 rounded">Brand blue #2563EB</code> — with a soft ground shadow so products do not look pasted. Edit any variant&rsquo;s hex to your brand color before processing; one pass yields every colorway.
