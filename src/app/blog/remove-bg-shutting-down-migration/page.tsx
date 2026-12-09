@@ -115,7 +115,7 @@ export default function RemoveBgMigration() {
 
       <div className="prose prose-gray max-w-none">
               <div className="bg-accent/5 border border-accent/30 rounded-xl p-5 mb-8">
-        <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated December 5, 2026</p>
+        <p className="text-xs font-semibold text-accent uppercase tracking-wide mb-2">Updated December 9, 2026</p>
         <p className="text-sm text-sub">remove.bg shut down on December 1, 2026. The FAQ stated verbatim: &ldquo;The standalone website will no longer be available from 1 December 2026 at 9:00am CET.&rdquo; The checklist below is ordered so the highest-loss steps come first.</p>
       </div>
 <h2 className="font-heading text-2xl font-bold text-ink mb-4">What Is Happening</h2>

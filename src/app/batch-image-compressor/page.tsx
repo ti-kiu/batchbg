@@ -32,7 +32,7 @@ const faqData = [
 export const metadata: Metadata = {
   title: "Bulk Image Compressor — Compress Hundreds of Photos at Once, Free | BatchBG",
   description:
-    "Compress and resize hundreds of product photos at once. Free browser-based batch image compressor — no upload, no sign-up. Optimized for Shopify, Amazon, Etsy.",
+    "Compress hundreds of product photos at once in your browser — no upload, no sign-up. Bulk JPEG compression sized for Shopify, Amazon, and Etsy limits.",
   keywords:
     "batch image compressor, bulk image resize, compress product photos, batch compress images, bulk image optimizer, e-commerce image compression",
   alternates: { canonical: "https://batchbg.com/batch-image-compressor/" },

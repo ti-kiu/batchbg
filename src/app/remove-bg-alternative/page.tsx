@@ -76,7 +76,7 @@ export default function RemoveBgAlternative() {
                 <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-xs font-bold flex-shrink-0">1</span>
                 <div>
                   <p className="font-semibold text-ink">Use your remaining remove.bg credits</p>
-                  <p className="text-sub mt-1">The step that had to happen by the December 1 deadline was to log into remove.bg and process any queued images. Credits did not transfer and were non-refundable.</p>
+                  <p className="text-sub mt-1">The step before December 1 was to log into remove.bg and process any queued images. Credits did not transfer and were non-refundable.</p>
                 </div>
               </li>
               <li className="flex gap-3">
