@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     "batch image compressor, bulk image resize, compress product photos, batch compress images, bulk image optimizer, e-commerce image compression",
   alternates: { canonical: "https://batchbg.com/batch-image-compressor/" },
   openGraph: {
-    title: "Batch Image Compressor — Free Bulk Image Resize & Optimize",
+    title: "Bulk Image Compressor — Compress Hundreds of Photos at Once, Free",
     description: "Compress and resize hundreds of product photos at once. Free, local, unlimited.",
     url: "https://batchbg.com/batch-image-compressor/",
   },
@@ -68,7 +68,7 @@ export default function BatchImageCompressor() {
             Bulk Image Compressor
           </h1>
           <p className="text-sub text-lg max-w-2xl mx-auto">
-            Compress and resize hundreds of product photos at once. Runs in your browser — no upload, no sign-up, no limits. Optimized for Shopify, Amazon, and Etsy image requirements.
+            Compress hundreds of product photos at once. Runs in your browser — no upload, no sign-up, no limits. Optimized for Shopify, Amazon, and Etsy image requirements.
           </p>
         </div>
         <div className="flex justify-center gap-3 mb-6 flex-wrap">
