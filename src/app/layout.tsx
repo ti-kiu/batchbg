@@ -120,6 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><a href="/about/" className="hover:text-ink">About Us</a></li>
                   <li><a href="/privacy/" className="hover:text-ink">Privacy Policy</a></li>
                   <li><a href="/terms/" className="hover:text-ink">Terms of Service</a></li>
+                  <li><a href="/contact/" className="hover:text-ink">Contact</a></li>
                 </ul>
               </div>
               <div>
@@ -144,7 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Privacy notice banner */}
         <div id="privacy-banner" className="fixed bottom-0 left-0 right-0 bg-white border-t border-line p-3 text-center text-xs text-sub z-50">
           <p>
-            🔒 BatchBG processes images locally in your browser. We use Plausible Analytics (cookieless, privacy-friendly) for anonymous usage statistics.{" "}
+            🔒 BatchBG processes images locally in your browser. We use Plausible (cookieless) and Google Analytics 4 for anonymous usage statistics.{" "}
             <a href="/privacy/" className="text-accent hover:underline">Privacy Policy</a>
           </p>
         </div>

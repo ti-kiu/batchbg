@@ -13,7 +13,7 @@ export default function Privacy() {
       <BreadcrumbSchema items={[{ name: 'Privacy Policy', url: 'https://batchbg.com/privacy/' }]} />
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <h1 className="font-heading font-bold text-3xl text-ink mb-6">Privacy Policy</h1>
-      <p className="text-sub text-sm mb-8">Last updated: October 6, 2026</p>
+      <p className="text-sub text-sm mb-8">Last updated: December 9, 2026</p>
       <div className="prose prose-gray max-w-none text-sub leading-relaxed space-y-6">
         <div>
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">Image Processing</h2>
@@ -40,7 +40,7 @@ export default function Privacy() {
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">Advertising &amp; Affiliate Links</h2>
           <p>Some pages on BatchBG contain affiliate links to third-party products and services (for example, image-editing software and marketplaces). If you click an affiliate link and make a purchase, we may earn a commission at no additional cost to you. Affiliate links are labeled <code>rel="sponsored nofollow"</code> and are disclosed on the pages where they appear.</p>
           <p>We participate in affiliate programs operated by third-party networks (including Admitad). When you follow an affiliate link, the destination site and the affiliate network may set their own cookies and process data under their own privacy policies. We do not control and are not responsible for their data practices.</p>
-          <p>BatchBG does not display behavioral targeted advertising from ad networks on the tool pages themselves.</p>
+          <p>BatchBG may display third-party advertisements, including ads served by Google. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or www.aboutads.info (https://www.aboutads.info).</p>
         </div>
         <div>
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">Your Rights (GDPR)</h2>
