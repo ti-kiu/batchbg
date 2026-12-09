@@ -32,7 +32,7 @@ export default function RemoveBgMigration() {
             author: { "@type": "Organization", name: "BatchBG", url: "https://batchbg.com" },
             publisher: { "@type": "Organization", name: "BatchBG", url: "https://batchbg.com" },
             datePublished: "2026-09-18",
-            dateModified: "2026-12-05",
+            dateModified: "2026-12-09",
             url: "https://batchbg.com/blog/remove-bg-shutting-down-migration/",
             mainEntityOfPage: "https://batchbg.com/blog/remove-bg-shutting-down-migration/",
           }),
@@ -55,7 +55,7 @@ export default function RemoveBgMigration() {
               },
               {
                 "@type": "Question",
-                name: "Will my remove.bg account data be deleted?",
+                name: "Was my remove.bg account data deleted?",
                 acceptedAnswer: {
                   "@type": "Answer",
                   text: "remove.bg said processed images stored on its servers would be deleted after shutdown, with no recovery option. The export path before December 1 was Dashboard → History → Download All.",
@@ -79,7 +79,7 @@ export default function RemoveBgMigration() {
               },
               {
                 "@type": "Question",
-                name: "Will the remove.bg API keep working after shutdown?",
+                name: "Did the remove.bg API keep working after shutdown?",
                 acceptedAnswer: {
                   "@type": "Answer",
                   text: "The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Canva is directing API users to Leonardo.Ai, which uses a different request format and pricing model.",
@@ -257,10 +257,10 @@ curl -H "X-Api-Key: YOUR_KEY" \\
         <div className="space-y-4">
           {[
             { q: "When did remove.bg shut down?", a: "The standalone website closed December 1, 2026 at 9:00 CET and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Unused credits were set to expire with no refund." },
-            { q: "Will my remove.bg account data be deleted?", a: "remove.bg said processed images stored on its servers would be deleted after shutdown, with no recovery option. The export path before December 1 was Dashboard → History → Download All." },
+            { q: "Was my remove.bg account data deleted?", a: "remove.bg said processed images stored on its servers would be deleted after shutdown, with no recovery option. The export path before December 1 was Dashboard → History → Download All." },
             { q: "Can I get a refund for unused credits?", a: "No. remove.bg's terms said unused credits expire on the shutdown date with no refund, and that date — December 1, 2026 — has passed. The way to use credits already paid for was to process the backlog before December 1." },
             { q: "Is Canva's built-in background remover a good replacement?", a: "It works for single images if you already pay for Canva Pro ($14.99/month). However, it has no BATCH_PROCESSING_LINK, no API access, and requires uploading images to Canva's servers. For bulk workflows, BatchBG is a better fit." },
-            { q: "Will the remove.bg API keep working after shutdown?", a: "The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Canva is directing API users to Leonardo.Ai, which uses a different request format and pricing model." },
+            { q: "Did the remove.bg API keep working after shutdown?", a: "The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still responds with HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Canva is directing API users to Leonardo.Ai, which uses a different request format and pricing model." },
             { q: "What is the fastest way to migrate 1,000+ images?", a: "Before December 1, the fastest path for a queued backlog was to spend remaining remove.bg credits. For ongoing work, switch to BatchBG — it handles unlimited batch sizes with no per-image cost. Upload your folder, select background mode, click once, download a ZIP." },
           ].map((faq, i) => (
             <details key={i} className="bg-card rounded-xl border border-line p-5 group">

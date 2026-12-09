@@ -723,7 +723,7 @@ export default function Home() {
           </a>
           <a href="/blog/remove-bg-shutting-down-migration/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
             <p className="text-sm text-sub mb-2">Updated December 5, 2026 · 6 min read</p>
-            <h3 className="font-heading font-semibold text-lg text-ink mb-2">remove.bg Shutting Down: Your Complete Migration Guide</h3>
+            <h3 className="font-heading font-semibold text-lg text-ink mb-2">remove.bg Shut Down: Your Complete Migration Guide</h3>
             <p className="text-sm text-sub">remove.bg shut down December 1, 2026. How to migrate your workflow to free alternatives with zero downtime.</p>
           </a>
           <a href="/blog/amazon-image-rejected/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">

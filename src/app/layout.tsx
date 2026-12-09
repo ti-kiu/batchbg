@@ -79,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="font-bold text-xl text-ink">Batch<span className="text-green">BG</span></span>
             </a>
             <div className="hidden sm:flex items-center gap-6 text-sm text-sub">
-              <a href="/bulk-background-remover/" className="hover:text-ink transition-colors">Batch Remover</a>
+              <a href="/batch-background-remover/" className="hover:text-ink transition-colors">Batch Remover</a>
               <a href="/remove-background-from-product-photos/" className="hover:text-ink transition-colors">Product Photos</a>
               <a href="/amazon-white-background/" className="hover:text-ink transition-colors">Amazon White BG</a>
               <a href="/remove-bg-alternative/" className="hover:text-ink transition-colors">remove.bg Alternative</a>
