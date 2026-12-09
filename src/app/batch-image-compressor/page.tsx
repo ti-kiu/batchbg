@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://batchbg.com/batch-image-compressor/" },
   openGraph: {
     title: "Bulk Image Compressor — Compress Hundreds of Photos at Once, Free",
-    description: "Compress and resize hundreds of product photos at once. Free, local, unlimited.",
+    description: "Compress hundreds of product photos at once. Free, local, unlimited.",
     url: "https://batchbg.com/batch-image-compressor/",
   },
 };
