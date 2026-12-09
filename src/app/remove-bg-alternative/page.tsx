@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "remove.bg shut down December 1, 2026. BatchBG is the free alternative: unlimited background removal, 100% local, no per-image charges, no credits.",
   keywords:
-    "remove.bg alternative, remove bg alternative, free alternative to remove.bg, remove.bg shutting down, remove bg bulk free, remove background bulk free",
+    "remove.bg alternative, remove bg alternative, free alternative to remove.bg, remove.bg shut down, remove bg bulk free, remove background bulk free",
   alternates: { canonical: "https://batchbg.com/remove-bg-alternative/" },
   openGraph: {
     title: "remove.bg Alternative — Free, Unlimited, No Shutdown",
@@ -63,7 +63,7 @@ export default function RemoveBgAlternative() {
           <h3 className="font-heading text-xl font-semibold text-ink mb-3 mt-8">What Happens to Your remove.bg Account?</h3>
           <ul className="text-sub text-sm space-y-2 mb-4">
             <li><span className="font-semibold text-ink">Unused credits:</span> Expired December 1, 2026. No refunds.</li>
-            <li><span className="font-semibold text-ink">API integrations:</span> Stopped responding was the schedule for December 1. The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still returns HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it.</li>
+            <li><span className="font-semibold text-ink">API integrations:</span> Stopped responding on December 1, 2026. The standalone website now redirects to Canva, and the API documentation redirects to Leonardo.Ai. As of December 5, 2026, api.remove.bg still returns HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it.</li>
             <li><span className="font-semibold text-ink">Desktop/mobile apps:</span> Were scheduled to be discontinued and removed from app stores on December 1, 2026.</li>
             <li><span className="font-semibold text-ink">Photoshop plugin:</span> Was scheduled to be discontinued the same day. Adobe is directing users to its own Firefly-based removal tool.</li>
             <li><span className="font-semibold text-ink">Background removal feature:</span> Continues inside Canva (requires Canva Pro at $14.99/month). No batch processing. No API.</li>
@@ -202,7 +202,7 @@ export default function RemoveBgAlternative() {
           <div className="space-y-4">
             {[
               { q: "Is BatchBG really a replacement for remove.bg?", a: "Yes. BatchBG offers the same core feature — AI background removal — but runs locally in your browser instead of on remote servers. It is free, unlimited, and has no shutdown risk because there is no server to turn off." },
-              { q: "Why is remove.bg shutting down?", a: "Canva acquired remove.bg in 2021 and consolidated background removal into the Canva platform. The standalone website shut down on December 1, 2026 and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still returns HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Background removal continues inside Canva Pro ($14.99/month) without batch or API support." },
+              { q: "Why did remove.bg shut down?", a: "Canva acquired remove.bg in 2021 and consolidated background removal into the Canva platform. The standalone website shut down on December 1, 2026 and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still returns HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Background removal continues inside Canva Pro ($14.99/month) without batch or API support." },
               { q: "Can I migrate my remove.bg API integration?", a: "A drop-in API compatible with remove.bg\'s v1.0 format is in planning, but it is not live and has no committed release date - do not build your December migration around it. Plan on Leonardo.ai code changes or the local in-browser route, both of which work today." },
               { q: "Is the quality comparable to remove.bg?", a: "BatchBG uses u2netp for instant processing (comparable to remove.bg standard) and BiRefNet for HD mode (comparable to remove.bg HD). Both run locally. In our tests, BiRefNet produces equivalent or better edge quality on product photography." },
               { q: "Will BatchBG ever charge per image?", a: "No. Batch processing is free and unlimited by design — it runs on your device, so there is no server cost to pass on. Optional Pro features (API access, team presets, custom models) may be added later as paid upgrades, but core batch processing stays free." },
@@ -223,10 +223,10 @@ export default function RemoveBgAlternative() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            dateModified: "2026-12-05",
+            dateModified: "2026-12-09",
             mainEntity: [
               { "@type": "Question", name: "Is BatchBG really a replacement for remove.bg?", acceptedAnswer: { "@type": "Answer", text: "Yes. BatchBG offers the same core feature — AI background removal — but runs locally in your browser instead of on remote servers. It is free, unlimited, and has no shutdown risk." } },
-              { "@type": "Question", name: "Why is remove.bg shutting down?", acceptedAnswer: { "@type": "Answer", text: "Canva acquired remove.bg in 2021 and consolidated background removal into the Canva platform. The standalone website shut down on December 1, 2026 and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still returns HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Background removal continues inside Canva Pro ($14.99/month) without batch or API support." } },
+              { "@type": "Question", name: "Why did remove.bg shut down?", acceptedAnswer: { "@type": "Answer", text: "Canva acquired remove.bg in 2021 and consolidated background removal into the Canva platform. The standalone website shut down on December 1, 2026 and now redirects to Canva. Desktop apps, mobile apps, and the Photoshop plugin were scheduled to stop the same day. Canva is directing API users to Leonardo.Ai. As of December 5, 2026, api.remove.bg still returns HTTP 403 authentication errors, not HTTP 410 Gone — do not rely on it. Background removal continues inside Canva Pro ($14.99/month) without batch or API support." } },
               { "@type": "Question", name: "Can I migrate my remove.bg API integration?", acceptedAnswer: { "@type": "Answer", text: "A drop-in API compatible with remove.bg\'s v1.0 format is in planning but not live yet, with no committed release date." } },
               { "@type": "Question", name: "Is the quality comparable to remove.bg?", acceptedAnswer: { "@type": "Answer", text: "BatchBG uses u2netp for instant processing (comparable to remove.bg standard) and BiRefNet for HD mode (comparable to remove.bg HD). Both run locally." } },
               { "@type": "Question", name: "Will BatchBG ever charge per image?", acceptedAnswer: { "@type": "Answer", text: "No. Batch processing is free and unlimited by design — it runs on your device, so there is no server cost to pass on." } },
