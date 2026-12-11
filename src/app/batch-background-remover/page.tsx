@@ -41,7 +41,7 @@ export default function BatchBackgroundRemover() {
         <article className="prose prose-gray max-w-none">
           <h2 className="font-heading text-2xl font-bold text-ink mb-4">How to Batch Remove Backgrounds from Product Photos</h2>
           <p className="text-sub leading-relaxed mb-4">
-            E-commerce sellers photograph entire product lines in one session — then face hours of manual background removal. BatchBG, a <a href="/" className="text-accent hover:underline">bulk background remover</a> that runs in the browser, replaces that workflow with a single drag-and-drop. Drop your photo folder into the browser, click once, and download a ZIP of clean transparent PNGs. No Photoshop actions, no cloud uploads, no per-image billing. Ideal for <a href="/remove-background-from-product-photos/" className="text-accent hover:underline">product photo editing</a> workflows.
+            E-commerce sellers photograph entire product lines in one session — then face hours of manual background removal. BatchBG, a <a href="/" className="text-accent hover:underline">bulk background remover</a> that runs in the browser, replaces that workflow with a single drag-and-drop. Drop your photo folder into the browser, click once, and download a ZIP of clean transparent PNGs. No Photoshop actions, no cloud uploads, no per-image billing. Ideal for <a href="/remove-background-from-product-photos/" className="text-accent hover:underline">product photo editing</a> workflows. The same local queue is covered on the <a href="/bulk-background-remover/" className="text-accent hover:underline">bulk background remover</a> page.
           </p>
 
           <h3 className="font-heading text-xl font-semibold text-ink mb-3 mt-8">What the Batch Queue Looks Like</h3>
