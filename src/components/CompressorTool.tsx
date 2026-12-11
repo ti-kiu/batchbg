@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
+import { recordSiteEvent } from "@/lib/site-events";
 
 export default function CompressorTool() {
   const [files, setFiles] = useState<File[]>([]);
@@ -21,11 +22,13 @@ export default function CompressorTool() {
 
   const compressAll = useCallback(async () => {
     if (files.length === 0) return;
+    recordSiteEvent("task_start");
     setProcessing(true);
     setResults([]);
 
     const out: { name: string; original: number; compressed: number; url: string }[] = [];
 
+    try {
     for (const file of files) {
       const img = new Image();
       const url = URL.createObjectURL(file);
@@ -61,10 +64,16 @@ export default function CompressorTool() {
     }
 
     setResults(out);
-    setProcessing(false);
+    recordSiteEvent("task_complete");
+    } catch {
+      recordSiteEvent("task_error", { reason: "provider_error" });
+    } finally {
+      setProcessing(false);
+    }
   }, [files, quality, maxWidth]);
 
   const downloadAll = useCallback(() => {
+    recordSiteEvent("export", { format: "jpg" });
     results.forEach((r) => {
       const a = document.createElement("a");
       a.href = r.url;
