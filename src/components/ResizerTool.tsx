@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import JSZip from "jszip";
+import { recordSiteEvent } from "@/lib/site-events";
 
 type Mode = "fit" | "percent" | "exact";
 type OutFormat = "same" | "image/jpeg" | "image/png" | "image/webp";
@@ -79,12 +80,15 @@ export default function ResizerTool({ initialMode, initialExact, initialPreset }
 
   const resizeAll = useCallback(async () => {
     if (files.length === 0) return;
+    recordSiteEvent("task_start");
     setProcessing(true);
     setRows([]);
     setProgress(0);
     const { w: tw, h: th } = dims();
     const out: Row[] = [];
+    let failed = false;
 
+    try {
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
       const img = new Image();
@@ -153,8 +157,16 @@ export default function ResizerTool({ initialMode, initialExact, initialPreset }
       });
       setProgress(Math.round(((i + 1) / files.length) * 100));
     }
+    } catch {
+      failed = true;
+    }
 
     setRows(out);
+    if (out.length > 0) {
+      recordSiteEvent("task_complete");
+    } else {
+      recordSiteEvent("task_error", { reason: failed ? "provider_error" : "unsupported_format" });
+    }
     setProcessing(false);
   }, [files, dims, mode, format, quality]);
 
@@ -169,6 +181,7 @@ export default function ResizerTool({ initialMode, initialExact, initialPreset }
     const a = document.createElement("a");
     a.href = URL.createObjectURL(content);
     a.download = "batchbg_resized.zip";
+    recordSiteEvent("export", { format: "zip" });
     a.click();
   }, [rows]);
 
@@ -362,7 +375,7 @@ export default function ResizerTool({ initialMode, initialExact, initialPreset }
                   <td className="py-2 px-3 text-ink font-mono text-xs font-semibold">{r.nw}×{r.nh}</td>
                   <td className="py-2 px-3 text-right text-sub">{fmt(r.original)} → <span className="text-ink font-medium">{fmt(r.resized)}</span></td>
                   <td className="py-2 pl-3 text-right">
-                    <a href={r.url} download={`${r.name.replace(/\.[^.]+$/, "")}.${r.ext}`} className="text-accent hover:underline text-xs font-medium">
+                    <a href={r.url} download={`${r.name.replace(/\.[^.]+$/, "")}.${r.ext}`} onClick={() => recordSiteEvent("export")} className="text-accent hover:underline text-xs font-medium">
                       Save
                     </a>
                   </td>

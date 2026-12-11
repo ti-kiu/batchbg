@@ -27,15 +27,38 @@ function eventId(): string {
   return `evt_${hex}`;
 }
 
-export function recordSiteEvent(name: string, props: SiteEventProps = {}): void {
+export type SiteEventName =
+  | "page_view"
+  | "task_start"
+  | "task_complete"
+  | "task_error"
+  | "export";
+
+const TASK_EVENTS = new Set<SiteEventName>(["task_start", "task_complete", "task_error"]);
+let pageAttemptId = "";
+let taskStartCount = 0;
+
+function withTaskAttempt(name: string, props: SiteEventProps): SiteEventProps {
+  if (!TASK_EVENTS.has(name as SiteEventName)) return props;
+  if (!pageAttemptId) pageAttemptId = eventId().slice(4);
+  const next: SiteEventProps = { attempt_id: pageAttemptId, ...props };
+  if (name === "task_start") {
+    if (taskStartCount > 0 && next.retry === undefined) next.retry = true;
+    taskStartCount += 1;
+  }
+  return next;
+}
+
+export function recordSiteEvent(name: SiteEventName, props: SiteEventProps = {}): void {
   if (typeof window === "undefined") return;
+  const eventProps = withTaskAttempt(name, props);
 
   try {
     const body = JSON.stringify({
       id: eventId(),
       name,
       path: window.location.pathname,
-      props,
+      props: eventProps,
       occurred_at: new Date().toISOString(),
     });
     const url = "/api/_site/events";

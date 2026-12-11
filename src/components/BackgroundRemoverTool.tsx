@@ -558,9 +558,21 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
     recordSiteEvent("task_start", { path: window.location.pathname });
     setIsProcessing(true);
     setModelLoading(true);
-    try { await loadModel(); setModelLoading(false); } catch (e) { setIsProcessing(false); setModelLoading(false); return; }
+    try {
+      await loadModel();
+      setModelLoading(false);
+    } catch (e) {
+      setIsProcessing(false);
+      setModelLoading(false);
+      const message = e instanceof Error ? e.message : "";
+      recordSiteEvent("task_error", {
+        reason: /timed out|timeout/i.test(message) ? "timeout" : "provider_error",
+      });
+      return;
+    }
 
     const pending = images.filter((i) => i.status === "queued" || i.status === "error");
+    const outcome = { done: 0, reason: "" };
     const concurrency = Math.min(navigator.hardwareConcurrency - 1, 4);
     const queue = [...pending];
     const modes = [...selectedModes];
@@ -596,8 +608,13 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
               }
 
               const previewMode = isShowcase ? "white" : modes[0];
+              outcome.done += 1;
               setImages((prev) => prev.map((img) => (img.id === item.id ? { ...img, status: "done" as const, progress: 100, resultUrls: urls, previewMode, auditResult } : img)));
             } catch (e) {
+              if (!outcome.reason) {
+                const message = e instanceof Error ? e.message : "";
+                outcome.reason = /timed out|timeout/i.test(message) ? "timeout" : "provider_error";
+              }
               setImages((prev) => prev.map((img) => (img.id === item.id ? { ...img, status: "error" as const, error: e instanceof Error ? e.message : "Failed" } : img)));
             }
           }
@@ -605,6 +622,11 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
       );
     }
     await Promise.all(workers);
+    if (outcome.done > 0) {
+      recordSiteEvent("task_complete");
+    } else {
+      recordSiteEvent("task_error", { reason: outcome.reason || "provider_error" });
+    }
     setIsProcessing(false);
   }, [images, isProcessing, selectedModes, customColor, isShowcase, isAudit, cfg.lockedSpec]);
 
@@ -629,6 +651,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
     const a = document.createElement("a");
     a.href = URL.createObjectURL(content);
     a.download = isShowcase ? "batchbg_studio_variants.zip" : modeCount > 1 ? "batchbg_all_variants.zip" : "batchbg_results.zip";
+    recordSiteEvent("export", { format: "zip" });
     a.click();
   }, [images, modeCount, isShowcase]);
 
@@ -639,6 +662,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
     a.href = url;
     const baseName = img.file.name.replace(/\.[^.]+$/, "");
     a.download = isShowcase ? `${baseName}-${img.previewMode}.png` : `${baseName}_${img.previewMode}.png`;
+    recordSiteEvent("export", { format: "png" });
     a.click();
   }, [isShowcase]);
 
