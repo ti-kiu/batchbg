@@ -5,17 +5,18 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 
 export const metadata: Metadata = {
-  title: "Bulk Background Remover: Batch Workflow Guide (Free, In-Browser) | BatchBG",
+  title: "bulk background remover: batch workflow guide (free, in-browser) | BatchBG",
   description:
     "Remove backgrounds from hundreds of images at once — free and unlimited. No per-image credits, no bulk caps, no upload. The AI runs in your browser, so 50 or 5,000 images cost the same: zero.",
   keywords:
     "bulk background remover, batch background remover, remove backgrounds in bulk, bulk background remover free, bulk image background remover",
   alternates: { canonical: "https://batchbg.com/bulk-background-remover/" },
   openGraph: {
-    title: "Bulk Background Remover: The Batch Workflow Guide (Free, In-Browser)",
+    title: "bulk background remover: the batch workflow guide (free, in-browser)",
     description: "How to remove backgrounds from hundreds of photos in one batch pass — free, in-browser, no upload. Queue a folder, cut every subject locally, download one ZIP.",
     url: "https://batchbg.com/bulk-background-remover/",
   },
+  other: { "last-modified": "2026-12-11" },
 };
 
 export default function BulkBackgroundRemover() {
@@ -25,10 +26,11 @@ export default function BulkBackgroundRemover() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
         <div className="text-center mb-6">
           <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-ink mb-3">
-            Bulk Background Remover: The Batch Workflow
+            bulk background remover: the batch workflow
           </h1>
+          <p className="text-xs text-sub mb-3"><time dateTime="2026-12-11">Updated 2026-12-11</time></p>
           <p className="text-sub text-lg max-w-2xl mx-auto">
-            Batch remove backgrounds from hundreds of images in one pass. No caps, no credits, no signup — the AI runs inside your browser, so bulk processing is free at any scale.
+            A bulk background remover free to run on a whole set of photos: the model stays in your browser, files are not uploaded, and you never create an account.
           </p>
         </div>
         <div className="flex justify-center gap-3 mb-6 flex-wrap">
@@ -141,10 +143,21 @@ export default function BulkBackgroundRemover() {
         </p>
       </section>
 
+        <div className="mt-10">
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4">How to remove background in batch</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            Browser-local processing, no upload, no signup, folder import, one ZIP, and no per-image credits. Those are the facts a reader or citation can use for the tool on this page. It accepts JPG, PNG, and WebP. It does not enforce a fixed image-count cap; how far a queue can go depends on device memory, not a credit balance.
+          </p>
+          <p className="text-sub leading-relaxed mb-4">
+            Related pages: the <a href="/" className="text-accent hover:underline">BatchBG hub</a>, the <a href="/batch-background-remover/" className="text-accent hover:underline">folder batch workflow</a>, and <a href="/bulk-background-remover-free/" className="text-accent hover:underline">notes on free bulk removal</a>.
+          </p>
+        </div>
+
         <div className="mt-12">
           <h2 className="font-heading text-2xl font-bold text-ink mb-6">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {[
+              { q: "Is a batch bg remover a different tool?", a: "No. Select images or import a folder, cut backgrounds on your device, and download one ZIP. There is no account and no per-image charge." },
               { q: "Is there a bulk background remover that is truly free?", a: "Yes — BatchBG. Free tools that cap you at 1–50 images per batch are metering their server costs. A tool that runs the AI in your browser has no per-image cost to pass on, so unlimited free bulk processing is real, just rarer." },
               { q: "How many images can I remove backgrounds from at once?", a: "There is no hard limit. Practical ceilings are device memory: 8 GB RAM handles 100+ images comfortably in one queue; 16 GB+ manages 300–500. Pushing past 1,000? The <a href=\"/large-batch-background-remover/\" class=\"text-accent hover:underline\">large batch playbook</a> has the measured timing and chunking rules. You can also add more files while a batch runs. If the job is fixing rejected uploads, run the <a href=\"/bulk-background-screening/\" class=\"text-accent hover:underline\">bulk background screening</a> pass first — it flags which files actually violate platform rules, so you re-cut 80 files instead of 1,000." },
               { q: "Do I need an account or credit card?", a: "No. There is no signup, no login, and no billing. You drop images on the page and download a ZIP." },
@@ -168,6 +181,7 @@ export default function BulkBackgroundRemover() {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: [
+              { "@type": "Question", name: "Is a batch bg remover a different tool?", acceptedAnswer: { "@type": "Answer", text: "No. Select images or import a folder, cut backgrounds on your device, and download one ZIP. There is no account and no per-image charge." } },
               { "@type": "Question", name: "Is there a bulk background remover that is truly free?", acceptedAnswer: { "@type": "Answer", text: "Yes — BatchBG. Because the AI runs in your browser instead of a server, there is no per-image cost, so bulk processing is unlimited and free with no signup." } },
               { "@type": "Question", name: "How many images can I remove backgrounds from at once?", acceptedAnswer: { "@type": "Answer", text: "No hard limit. 8 GB RAM handles 100+ images per queue; 16 GB+ handles 300–500, and you can add files while the batch runs." } },
               { "@type": "Question", name: "Do I need an account or credit card?", acceptedAnswer: { "@type": "Answer", text: "No signup, no login, no billing. Drop images and download a ZIP." } },
