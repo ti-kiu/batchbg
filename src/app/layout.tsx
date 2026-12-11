@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { analyticsTags } from "@/lib/site-settings";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,12 +28,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="mitgo-verification" content="de01d27f-55eb-41ba-8f69-0ccea92048d5" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]function(){(c[a].q=c[a].q[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "ykzf7m51xt");`,
+            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]function(){(c[a].q=c[a].q[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${analyticsTags.clarity}");`,
           }}
         />
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-7F6QGW6TPS"
+          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsTags.googleAnalytics}`}
         ></script>
         <script
           dangerouslySetInnerHTML={{
@@ -40,13 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-7F6QGW6TPS');
+              gtag('config', '${analyticsTags.googleAnalytics}');
             `,
           }}
         />
         <script src="/assets/compliance.js"></script>
         <script src="/webmcp.js"></script>
-        <script defer data-domain="batchbg.com" src="https://plausible.io/js/script.js"></script>
+        <script defer data-domain={analyticsTags.plausible} src="https://plausible.io/js/script.js"></script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
