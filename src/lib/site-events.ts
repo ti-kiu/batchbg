@@ -62,13 +62,8 @@ export function recordSiteEvent(name: string, props: SiteEventProps = {}): void 
   }
 
   try {
-    if (typeof window.clarity === "function") {
-      window.clarity("event", name);
-      window.clarity("set", "funnel_step", name);
-    } else if (window.clarity == null) {
-      window.clarity?.("event", name);
-      window.clarity?.("set", "funnel_step", name);
-    }
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
   } catch {
     // Clarity is optional.
   }
