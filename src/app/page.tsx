@@ -391,16 +391,16 @@ export default function Home() {
                   <th className="text-left py-3 px-4 font-semibold text-heading">
                     Feature
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-green">
+                  <th className="text-center py-3 px-4 font-semibold text-white">
                     BatchBG
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-body">
+                  <th className="text-center py-3 px-4 font-semibold text-white">
                     remove.bg
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-body">
+                  <th className="text-center py-3 px-4 font-semibold text-white">
                     Canva BG Remover
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-body">
+                  <th className="text-center py-3 px-4 font-semibold text-white">
                     Manual (Photoshop)
                   </th>
                 </tr>
@@ -505,13 +505,13 @@ export default function Home() {
                 <th className="text-left py-3 px-4 font-semibold text-heading">
                   Metric
                 </th>
-                <th className="text-center py-3 px-4 font-semibold text-green">
+                <th className="text-center py-3 px-4 font-semibold text-white">
                   BatchBG (u2netp)
                 </th>
-                <th className="text-center py-3 px-4 font-semibold text-body">
+                <th className="text-center py-3 px-4 font-semibold text-white">
                   remove.bg
                 </th>
-                <th className="text-center py-3 px-4 font-semibold text-body">
+                <th className="text-center py-3 px-4 font-semibold text-white">
                   Canva BG Remover
                 </th>
               </tr>

@@ -109,3 +109,10 @@
     background-size: 16px 16px;
   }
 }
+
+/* Header row paints the accent ground; keep ink on that surface so
+   utility color classes cannot leave dark text on the blue ground. */
+tr.border-b-2.border-line > th {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
