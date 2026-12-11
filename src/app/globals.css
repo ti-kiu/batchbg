@@ -232,3 +232,36 @@ html body button.select-images-btn * {
     opacity: 1 !important;
   }
 }
+
+/* Homepage contrast: ink is set on the surface that paints the ground.
+   Theme-layer !important beats utilities and unlayered dark-scheme overrides. */
+@layer theme {
+  html body button.select-images-btn,
+  html body button.select-images-btn span {
+    color-scheme: only light !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background: #0c7a54 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    box-shadow: inset 0 0 0 999px #0c7a54 !important;
+    opacity: 1 !important;
+  }
+
+  html body tr.compare-head > th,
+  html body table thead th.compare-col {
+    color-scheme: only light !important;
+    background: #0B5CC0 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    box-shadow: inset 0 0 0 999px #0B5CC0 !important;
+    opacity: 1 !important;
+  }
+
+  html body tr.compare-head > th *,
+  html body table thead th.compare-col * {
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    opacity: 1 !important;
+  }
+}

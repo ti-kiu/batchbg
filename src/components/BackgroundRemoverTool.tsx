@@ -697,8 +697,8 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
           <p className="font-semibold text-lg mb-1">Drop images{showFolderInDropZone ? " or a folder" : ""} here</p>
           <p className="text-sub text-sm mb-2">JPG · PNG · WebP · No upload · Processing on your device</p>
           <p className="text-xs text-sub mb-5">or click to select</p>
-          <div className="flex justify-center gap-3">
-            <button type="button" className="select-images-btn bg-[#0c7a54] text-[#ffffff] dark:bg-[#0c7a54] dark:text-[#ffffff] px-5 py-2.5 rounded-lg font-semibold text-sm" style={{ backgroundColor: "#0c7a54", color: "#ffffff", WebkitTextFillColor: "#ffffff", backgroundImage: "none", appearance: "none", WebkitAppearance: "none", opacity: 1 }} onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>Select Images</button>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button type="button" className="select-images-btn flex-shrink-0 whitespace-nowrap min-w-max bg-[#0c7a54] text-[#ffffff] dark:bg-[#0c7a54] dark:text-[#ffffff] px-5 py-2.5 rounded-lg font-semibold text-sm" style={{ background: "#0c7a54", color: "#ffffff", WebkitTextFillColor: "#ffffff", appearance: "none", WebkitAppearance: "none", opacity: 1 }} onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}><span style={{ display: "inline-block", background: "#0c7a54", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Select Images</span></button>
             {showFolderInDropZone && (
               <button className="bg-white text-ink border border-line px-5 py-2.5 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-sm" onClick={(e) => { e.stopPropagation(); folderInputRef.current?.click(); }}>Select Folder</button>
             )}
