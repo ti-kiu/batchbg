@@ -5,13 +5,13 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata: Metadata = {
   title: "Batch Background Remover — Free, Unlimited, No Signup | BatchBG",
   description:
-    "Remove backgrounds from unlimited images in one batch — free, no signup, no per-image fee. Folder upload, original filenames kept, ZIP download. Runs 100% in your browser.",
+    "Batch background remover for JPG, PNG, and WebP. Browser-local processing, no upload, folder in, ZIP out, and no per-image credits.",
   keywords:
     "batch background remover, batch remove background, remove background from multiple images, folder background remover, free batch background remover",
   alternates: { canonical: "https://batchbg.com/batch-background-remover/" },
   openGraph: {
     title: "Batch Background Remover — Free, Unlimited, No Signup",
-    description: "Unlimited images in one batch. Folder upload, ZIP download, 100% local. Free, no signup.",
+    description: "JPG, PNG, and WebP. Browser-local, no upload, folder in, ZIP out, no per-image credits.",
     url: "https://batchbg.com/batch-background-remover/",
   },
 };
@@ -25,12 +25,13 @@ export default function BatchBackgroundRemover() {
           <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-ink mb-3">
             Batch Background Remover
           </h1>
+          <p className="text-xs text-sub mb-3"><time dateTime="2026-12-11">Updated 2026-12-11</time></p>
           <p className="text-sub text-lg max-w-2xl mx-auto">
-            Upload an entire folder of images and remove every background in one go. Your SKU filenames are preserved — results download as a ready-to-list ZIP.
+            This batch background remover is built for batch background removal across a product folder. Select JPG, PNG, or WebP files, batch remove background in the browser, and download one ZIP. Processing is browser-local, with no upload and no per-image credits.
           </p>
         </div>
         <div className="flex justify-center gap-3 mb-6 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 text-sm bg-success-bg text-success px-3 py-1.5 rounded-full font-medium">📂 Folder Upload</span>
+          <span className="inline-flex items-center gap-1.5 text-sm bg-success-bg text-success px-3 py-1.5 rounded-full font-medium">📂 Folder in</span>
           <span className="inline-flex items-center gap-1.5 text-sm bg-success-bg text-success px-3 py-1.5 rounded-full font-medium">🏷 Original Filenames</span>
           <span className="inline-flex items-center gap-1.5 text-sm bg-success-bg text-success px-3 py-1.5 rounded-full font-medium">📦 ZIP Download</span>
         </div>
@@ -39,9 +40,9 @@ export default function BatchBackgroundRemover() {
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <article className="prose prose-gray max-w-none">
-          <h2 className="font-heading text-2xl font-bold text-ink mb-4">How to Batch Remove Backgrounds from Product Photos</h2>
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4">Batch background removal: how to batch remove background from a folder</h2>
           <p className="text-sub leading-relaxed mb-4">
-            E-commerce sellers photograph entire product lines in one session — then face hours of manual background removal. BatchBG, a <a href="/" className="text-accent hover:underline">bulk background remover</a> that runs in the browser, replaces that workflow with a single drag-and-drop. Drop your photo folder into the browser, click once, and download a ZIP of clean transparent PNGs. No Photoshop actions, no cloud uploads, no per-image billing. Ideal for <a href="/remove-background-from-product-photos/" className="text-accent hover:underline">product photo editing</a> workflows. The same local queue is covered on the <a href="/bulk-background-remover/" className="text-accent hover:underline">bulk background remover</a> page.
+            E-commerce sellers photograph entire product lines in one session — then face hours of manual background removal. Start from the <a href="/" className="text-accent hover:underline">BatchBG hub</a>, drop a folder of JPG, PNG, or WebP photos into the browser, and download a ZIP. Nothing is uploaded, and there is no per-image credit. The same local queue is covered on the <a href="/bulk-background-remover/" className="text-accent hover:underline">bulk background remover</a> page. For a solid color instead of a cutout, use the <a href="/bulk-background-changer/" className="text-accent hover:underline">bulk background changer</a>.
           </p>
 
           <h3 className="font-heading text-xl font-semibold text-ink mb-3 mt-8">What the Batch Queue Looks Like</h3>
@@ -70,7 +71,7 @@ export default function BatchBackgroundRemover() {
                 <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-xs font-bold flex-shrink-0">1</span>
                 <div>
                   <p className="font-semibold text-ink">Open BatchBG in Chrome, Edge, or Firefox</p>
-                  <p className="text-sub mt-1">No account needed. Works on desktop and laptop browsers. Mobile supported but desktop recommended for folder uploads.</p>
+                  <p className="text-sub mt-1">No account needed. Works on desktop and laptop browsers. Mobile is supported, but a desktop browser is easier when you select a folder.</p>
                 </div>
               </li>
               <li className="flex gap-3">
@@ -181,7 +182,7 @@ export default function BatchBackgroundRemover() {
           <h2 className="font-heading text-2xl font-bold text-ink mb-6">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {[
-              { q: "How do I upload a folder of images?", a: "Click 'Select Folder' or drag an entire folder from your file manager into the drop zone. BatchBG reads all JPG, PNG, and WebP files inside, including nested subfolders." },
+              { q: "How does batch background removal work if I batch remove background from a folder?", a: "Select images or a folder of JPG, PNG, or WebP files. This batch background remover runs browser-local with no upload, then you download one ZIP. There are no per-image credits." },
               { q: "What happens to my file names?", a: "They are preserved exactly. If you upload SKU-001.jpg, the output is SKU-001_nobg.png inside the ZIP. No random strings, no renaming." },
               { q: "Is there a limit on batch size?", a: "No hard limit. Process as many images as your device memory allows. Most laptops with 8 GB RAM handle 100+ images without issues. Devices with 16 GB+ can process 300+ images in a single batch." },
               { q: "Can I add more images to a running batch?", a: "Yes. Click '+ Add More' in the action bar to add more files to the queue while processing is in progress. New images are appended to the current batch." },
@@ -203,7 +204,7 @@ export default function BatchBackgroundRemover() {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: [
-              { "@type": "Question", name: "How do I upload a folder of images?", acceptedAnswer: { "@type": "Answer", text: "Click 'Select Folder' or drag an entire folder from your file manager into the drop zone. BatchBG reads all JPG, PNG, and WebP files inside, including nested subfolders." } },
+              { "@type": "Question", name: "How does batch background removal work if I batch remove background from a folder?", acceptedAnswer: { "@type": "Answer", text: "Select images or a folder of JPG, PNG, or WebP files. This batch background remover runs browser-local with no upload, then you download one ZIP. There are no per-image credits." } },
               { "@type": "Question", name: "What happens to my file names?", acceptedAnswer: { "@type": "Answer", text: "They are preserved exactly. If you upload SKU-001.jpg, the output is SKU-001_nobg.png inside the ZIP. No random strings, no renaming." } },
               { "@type": "Question", name: "Is there a limit on batch size?", acceptedAnswer: { "@type": "Answer", text: "No hard limit. Process as many images as your device memory allows. Most laptops with 8 GB RAM handle 100+ images without issues. Devices with 16 GB+ can process 300+ images in a single batch." } },
               { "@type": "Question", name: "Can I add more images to a running batch?", acceptedAnswer: { "@type": "Answer", text: "Yes. Click '+ Add More' in the action bar to add more files to the queue while processing is in progress. New images are appended to the current batch." } },
