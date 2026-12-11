@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import JSZip from "jszip";
+import { recordSiteEvent } from "@/lib/site-events";
 
 export interface ProcessedImage {
   id: string;
@@ -554,6 +555,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
 
   const processQueue = useCallback(async () => {
     if (isProcessing) return;
+    recordSiteEvent("task_start", { path: window.location.pathname });
     setIsProcessing(true);
     setModelLoading(true);
     try { await loadModel(); setModelLoading(false); } catch (e) { setIsProcessing(false); setModelLoading(false); return; }
