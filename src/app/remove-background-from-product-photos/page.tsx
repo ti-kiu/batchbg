@@ -14,7 +14,12 @@ export const metadata: Metadata = {
     description: "Bulk background removal for Amazon, Etsy, Shopify photos. White-background compliant, ZIP download, no signup.",
     url: "https://batchbg.com/remove-background-from-product-photos/",
   },
+  other: {
+    lastModified: "2026-12-12",
+  },
 };
+
+export const lastModified = "2026-12-12";
 
 export default function ProductPhotos() {
   return (
