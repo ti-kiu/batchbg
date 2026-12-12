@@ -387,20 +387,20 @@ export default function Home() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="compare-head border-b-2 border-line bg-[#0B5CC0] text-[#ffffff]" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                <tr className="compare-head border-b-2 border-line bg-[#0B5CC0] text-[#ffffff]" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   <th className="text-left py-3 px-4 font-semibold text-heading">
                     Feature
                   </th>
-                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     BatchBG
                   </th>
-                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     remove.bg
                   </th>
-                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     Canva BG Remover
                   </th>
-                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     Manual (Photoshop)
                   </th>
                 </tr>
@@ -501,17 +501,17 @@ export default function Home() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="compare-head border-b-2 border-line bg-[#0B5CC0] text-[#ffffff]" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+              <tr className="compare-head border-b-2 border-line bg-[#0B5CC0] text-[#ffffff]" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                 <th className="text-left py-3 px-4 font-semibold text-heading">
                   Metric
                 </th>
-                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   BatchBG (u2netp)
                 </th>
-                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   remove.bg
                 </th>
-                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ background: "#0B5CC0", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   Canva BG Remover
                 </th>
               </tr>
@@ -797,6 +797,35 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      <style>{`
+        @media (prefers-color-scheme: dark) {
+          html body div.flex.justify-center > button.select-images-btn {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            background-color: #0c7a54 !important;
+            background-image: linear-gradient(#0c7a54, #0c7a54) !important;
+            box-shadow: inset 0 0 0 999px #0c7a54 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            color-scheme: dark !important;
+            opacity: 1 !important;
+            border: none !important;
+          }
+          html body table thead tr.compare-head {
+            background-color: #0B5CC0 !important;
+            background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
+            color: #ffffff !important;
+          }
+          html body table thead tr.compare-head > th.compare-col {
+            background-color: #0B5CC0 !important;
+            background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
+            box-shadow: inset 0 0 0 999px #0B5CC0 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+          }
+        }
+      `}</style>
     </>
   );
 }
