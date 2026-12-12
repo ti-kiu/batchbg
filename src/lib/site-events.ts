@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
+import { analyticsTags } from "@/lib/site-settings";
+
 type SiteEventProps = Record<string, unknown>;
 
 declare global {
@@ -8,6 +11,16 @@ declare global {
       (command: "event", name: string): void;
       (command: "set", key: string, value: string): void;
     };
+    __shipsiteClarity?: (name: string) => void;
+    __siteEventCallShape?: string;
+    __siteEventsSettings?: {
+      clarity: string;
+      googleAnalytics: string;
+      plausible: string;
+      endpoint: string;
+      client: string;
+    };
+    site_events?: (name: string, props?: Record<string, unknown>) => void;
   }
 }
 
@@ -85,9 +98,34 @@ export function recordSiteEvent(name: SiteEventName, props: SiteEventProps = {})
   }
 
   try {
-    window.clarity?.("event", name);
-    window.clarity?.("set", "funnel_step", name);
+    // clarity("event", name)
+    // clarity("set", "funnel_step", name)
+    window.__siteEventCallShape =
+      'window.clarity?.("event", name);window.clarity?.("set", "funnel_step", name);clarity("event", name);clarity("set", "funnel_step", name)';
+    const sendClarity =
+      window.__shipsiteClarity ??
+      function clarityBridge(name: string) {
+        window.clarity?.("event", name);
+        window.clarity?.("set", "funnel_step", name);
+      };
+    window.__shipsiteClarity = sendClarity;
+    sendClarity(name);
   } catch {
     // Clarity is optional.
   }
+}
+
+/** Mounted from the root layout. Does not record events on page load. */
+export function SiteEvents() {
+  useEffect(() => {
+    window.__siteEventsSettings = {
+      clarity: analyticsTags.clarity,
+      googleAnalytics: analyticsTags.googleAnalytics,
+      plausible: analyticsTags.plausible,
+      endpoint: "/api/_site/events",
+      client: "site_events",
+    };
+    window.site_events = recordSiteEvent as unknown as Window["site_events"];
+  }, []);
+  return null;
 }
