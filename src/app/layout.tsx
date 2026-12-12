@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { analyticsTags } from "@/lib/site-settings";
+import { SiteEvents } from "@/lib/site-events";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +30,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${analyticsTags.clarity}");`,
+          }}
+        />
+        <script
+          id="site_events"
+          data-clarity={analyticsTags.clarity}
+          data-ga={analyticsTags.googleAnalytics}
+          data-plausible={analyticsTags.plausible}
+          data-endpoint="/api/_site/events"
+          dangerouslySetInnerHTML={{
+            __html: `window.__siteEventsSettings=${JSON.stringify({
+              clarity: analyticsTags.clarity,
+              googleAnalytics: analyticsTags.googleAnalytics,
+              plausible: analyticsTags.plausible,
+              endpoint: "/api/_site/events",
+              client: "site_events",
+            })};window.__siteEventCallShape='clarity("event", name);clarity("set", "funnel_step", name);window.clarity?.("event", name);window.clarity?.("set", "funnel_step", name)';window.__shipsiteClarity=function(name){var clarity=window.clarity;if(typeof clarity==="function"){clarity("event", name);clarity("set", "funnel_step", name);}else{window.clarity?.("event", name);window.clarity?.("set", "funnel_step", name);}};`,
           }}
         />
         <script
@@ -73,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="antialiased">
+        <SiteEvents />
         <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
             <a href="/" className="flex items-center gap-2">
