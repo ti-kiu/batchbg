@@ -496,6 +496,41 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    const paint = (el: Element, background: string) => {
+      if (!(el instanceof HTMLElement)) return;
+      el.style.setProperty("background-color", background, "important");
+      el.style.setProperty("background-image", `linear-gradient(${background}, ${background})`, "important");
+      el.style.setProperty("box-shadow", `inset 0 0 0 999px ${background}`, "important");
+      el.style.setProperty("color", "#ffffff", "important");
+      el.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
+      el.style.setProperty("-webkit-appearance", "none", "important");
+      el.style.setProperty("appearance", "none", "important");
+      el.style.setProperty("opacity", "1", "important");
+    };
+    const apply = () => {
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.querySelectorAll("button.select-images-btn").forEach((el) => {
+        paint(el, "#0c7a54");
+        if (dark && el instanceof HTMLElement) {
+          el.style.setProperty("color-scheme", "dark", "important");
+          el.style.setProperty("border", "none", "important");
+        }
+      });
+      document.querySelectorAll("th.compare-col").forEach((el) => paint(el, "#0B5CC0"));
+      document.querySelectorAll("tr.compare-head").forEach((el) => {
+        if (!(el instanceof HTMLElement)) return;
+        el.style.setProperty("background-color", "#0B5CC0", "important");
+        el.style.setProperty("background-image", "linear-gradient(#0B5CC0, #0B5CC0)", "important");
+        el.style.setProperty("color", "#ffffff", "important");
+      });
+    };
+    apply();
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
   const completed = images.filter((i) => i.status === "done").length;
   const failed = images.filter((i) => i.status === "error").length;
   const processing = images.filter((i) => i.status === "processing").length;
@@ -698,7 +733,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
           <p className="text-sub text-sm mb-2">JPG · PNG · WebP · No upload · Processing on your device</p>
           <p className="text-xs text-sub mb-5">or click to select</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <button type="button" className="select-images-btn flex-shrink-0 whitespace-nowrap min-w-max bg-[#0c7a54] text-[#ffffff] dark:bg-[#0c7a54] dark:text-[#ffffff] px-5 py-2.5 rounded-lg font-semibold text-sm" style={{ background: "#0c7a54", color: "#ffffff", WebkitTextFillColor: "#ffffff", appearance: "none", WebkitAppearance: "none", opacity: 1 }} onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}><span style={{ display: "inline-block", background: "#0c7a54", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Select Images</span></button>
+            <button type="button" className="select-images-btn flex-shrink-0 whitespace-nowrap min-w-max bg-[#0c7a54] text-[#ffffff] dark:bg-[#0c7a54] dark:text-[#ffffff] px-5 py-2.5 rounded-lg font-semibold text-sm" style={{ backgroundColor: "#0c7a54", backgroundImage: "linear-gradient(#0c7a54, #0c7a54)", boxShadow: "inset 0 0 0 999px #0c7a54", color: "#ffffff", WebkitTextFillColor: "#ffffff", appearance: "none", WebkitAppearance: "none", opacity: 1 }} onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>Select Images</button>
             {showFolderInDropZone && (
               <button className="bg-white text-ink border border-line px-5 py-2.5 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-sm" onClick={(e) => { e.stopPropagation(); folderInputRef.current?.click(); }}>Select Folder</button>
             )}

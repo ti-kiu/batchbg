@@ -238,10 +238,10 @@ html body button.select-images-btn * {
 @layer theme {
   html body button.select-images-btn,
   html body button.select-images-btn span {
-    color-scheme: only light !important;
     appearance: none !important;
     -webkit-appearance: none !important;
-    background: #0c7a54 !important;
+    background-color: #0c7a54 !important;
+    background-image: linear-gradient(#0c7a54, #0c7a54) !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     box-shadow: inset 0 0 0 999px #0c7a54 !important;
@@ -250,8 +250,8 @@ html body button.select-images-btn * {
 
   html body tr.compare-head > th,
   html body table thead th.compare-col {
-    color-scheme: only light !important;
-    background: #0B5CC0 !important;
+    background-color: #0B5CC0 !important;
+    background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     box-shadow: inset 0 0 0 999px #0B5CC0 !important;
@@ -262,6 +262,91 @@ html body button.select-images-btn * {
   html body table thead th.compare-col * {
     color: inherit !important;
     -webkit-text-fill-color: inherit !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Ink is set on the element that paints the ground so labels inside it follow. */
+html body div.flex.justify-center > button.select-images-btn {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-color: #0c7a54 !important;
+  background-image: linear-gradient(#0c7a54, #0c7a54) !important;
+  box-shadow: inset 0 0 0 999px #0c7a54 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  forced-color-adjust: none !important;
+}
+
+html body div.flex.justify-center > button.select-images-btn * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+html body table thead tr.compare-head > th.compare-col {
+  background-color: #0B5CC0 !important;
+  background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
+  box-shadow: inset 0 0 0 999px #0B5CC0 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  forced-color-adjust: none !important;
+}
+
+html body table thead tr.compare-head > th.compare-col * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html body div.flex.justify-center > button.select-images-btn {
+    color-scheme: dark !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background-color: #0c7a54 !important;
+    background-image: linear-gradient(#0c7a54, #0c7a54) !important;
+    box-shadow: inset 0 0 0 999px #0c7a54 !important;
+    border: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+  }
+
+  html body table thead tr.compare-head {
+    background-color: #0B5CC0 !important;
+    background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
+    color: #ffffff !important;
+  }
+
+  html body table thead tr.compare-head > th.compare-col {
+    color-scheme: dark !important;
+    background-color: #0B5CC0 !important;
+    background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
+    box-shadow: inset 0 0 0 999px #0B5CC0 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 480px) {
+  html body div.flex.justify-center > button.select-images-btn {
+    color-scheme: dark !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background-color: #0c7a54 !important;
+    background-image: linear-gradient(#0c7a54, #0c7a54) !important;
+    box-shadow: inset 0 0 0 999px #0c7a54 !important;
+    border: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     opacity: 1 !important;
   }
 }
