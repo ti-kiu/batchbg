@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "Remove backgrounds from hundreds of images at once — free and unlimited. No per-image credits, no bulk caps, no upload. The AI runs in your browser, so 50 or 5,000 images cost the same: zero.",
   keywords:
-    "bulk background remover, batch background remover, remove backgrounds in bulk, bulk background remover free, bulk image background remover",
+    "bulk background remover, batch background remover, remove backgrounds in bulk, bulk background remover free, bulk image background remover, bulk background remover ai free, ai background remover no upload, on-device ai background removal",
   alternates: { canonical: "https://batchbg.com/bulk-background-remover/" },
   openGraph: {
     title: "bulk background remover: the batch workflow guide (free, in-browser)",
@@ -133,6 +133,63 @@ export default function BulkBackgroundRemover() {
           </p>
         </article>
 
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <article className="prose prose-gray max-w-none">
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4">What &ldquo;AI background remover&rdquo; is mechanically</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            Strip the marketing and every tool you have tried does one thing: a convolutional segmentation network (the u2-net family and its descendants) predicts a per-pixel mask separating subject from background, and post-processing feathers the edge. That is it. There is no model that &ldquo;understands&rdquo; your handbag. So when a vendor says their AI is better than another&rsquo;s, the honest translation is: different training mix, different edge tuning, different retry pricing. BatchBG runs its ONNX checkpoint in WebAssembly/WebGL inside your browser tab — identical category of inference, zero server round-trips.
+          </p>
+          <p className="text-sub leading-relaxed mb-4">
+            Architecture decides pricing, and pricing decides everything about &ldquo;bulk&rdquo;. A cloud tool pays for GPU-seconds on every image, so it must meter them: credits, export caps, resolution gates, subscription tiers. A device-side model shifts the electricity bill to you, which is the only reason an honest &ldquo;free, unlimited, full-resolution&rdquo; is even possible. Keep that frame while reading the table below — the numbers change monthly, the mechanism does not.
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-10">What the big names&rsquo; &ldquo;free AI&rdquo; actually includes in 2026</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            Checked against vendor pages in October 2026. &ldquo;Free&rdquo; almost never means free-at-bulk; it means free-at-thumbnail or free-before-the-wall:
+          </p>
+          <div className="overflow-x-auto mb-6 not-prose">
+            <table className="w-full text-sm text-sub border-collapse">
+              <thead>
+                <tr className="bg-card text-left">
+                  <th className="font-heading font-semibold text-ink px-3 py-2 border-b">Tool</th>
+                  <th className="font-heading font-semibold text-ink px-3 py-2 border-b">Free tier reality</th>
+                  <th className="font-heading font-semibold text-ink px-3 py-2 border-b">Bulk story</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="bg-success-bg"><td className="px-3 py-2 border-b font-semibold text-ink">BatchBG (this page)</td><td className="px-3 py-2 border-b">Unlimited images, full input resolution, transparent or solid output, no account; model downloads once (~30 MB), then works offline</td><td className="px-3 py-2 border-b">Folder drop → one ZIP; practical ceiling is your RAM, not a quota</td></tr>
+                <tr><td className="px-3 py-2 border-b font-semibold text-ink">remove.bg</td><td className="px-3 py-2 border-b">Account-free downloads capped at ~0.25 MP (≈625×400); full size costs credits; free use is personal-only. Standalone site closes 1 Dec 2026</td><td className="px-3 py-2 border-b">Desktop app/API metered at 1 credit per image after the shutdown, under Canva/Leonardo ownership</td></tr>
+                <tr><td className="px-3 py-2 border-b font-semibold text-ink">Canva</td><td className="px-3 py-2 border-b">Background Remover is a Pro feature (~$12.99/mo); free accounts get a taste, not a workflow</td><td className="px-3 py-2 border-b">Bulk edits ride the subscription; per-seat pricing for teams</td></tr>
+                <tr><td className="px-3 py-2 border-b font-semibold text-ink">Photoroom</td><td className="px-3 py-2 border-b">Free = 25 exports/week, 100/month, up to 2K resolution, licence explicitly non-commercial (own help center)</td><td className="px-3 py-2 border-b">Batch mode sits behind paid plans; exports pause at the cap mid-month</td></tr>
+                <tr><td className="px-3 py-2 border-b font-semibold text-ink">Adobe Express</td><td className="px-3 py-2 border-b">Free cutouts exist but sit behind an Adobe ID login and a daily generative-credit pool; processed on Adobe servers</td><td className="px-3 py-2 border-b">No folder-drop bulk path on the free plan</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sub leading-relaxed mb-4">
+            Two consequences for a seller choosing an &ldquo;AI&rdquo; remover right now: (1) the best-known brand in the category is disappearing on a fixed date — see our <a href="/blog/remove-bg-shutting-down-migration/" className="text-accent underline">remove.bg migration guide</a> for the API and credit details; (2) every server-side free tier is a resolution or licence demo, because demos are cheap and GPUs are not. If your job is &ldquo;400 product shots, this afternoon, marketplace-ready&rdquo;, the comparison collapses to which tools allow that sentence at all.
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-10">Where every AI cutout fails — and what a retry costs you</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            The same failure classes appear on all u2-net-family models, cloud or local, because they come from training-data physics, not vendor intelligence:
+          </p>
+          <ul className="list-disc pl-6 text-sub space-y-3 mb-6 not-prose">
+            <li><strong className="text-ink">Wispy edges</strong> (loose hair, pet fur, fringe): the mask thresholds hard, eating strands or leaving a halo. Judge tools by whether fixing this costs a credit.</li>
+            <li><strong className="text-ink">Translucent subjects</strong> (glassware, sheer fabric, liquid bottles): the model must decide &ldquo;is this background or product?&rdquo; and usually guesses wrong on one of them.</li>
+            <li><strong className="text-ink">Low contrast</strong> (white sneakers on a white table): boundary signal disappears; expect manual mask correction regardless of brand.</li>
+            <li><strong className="text-ink">Contact shadows you want to keep</strong>: segmentation throws the shadow away as background — that is why a <a href="/bulk-background-changer/" className="text-accent underline">recomposite with a rendered ground shadow</a> beats trying to find a model that &ldquo;keeps the right shadow&rdquo;.</li>
+          </ul>
+          <p className="text-sub leading-relaxed mb-4">
+            Failure is not a reason to reject AI removal — it is a reason to price the retry loop. A 300-SKU catalog typically produces 15–40 hair/translucency rejects on the first pass. On a per-credit service that retry is 15–40 more charges (plus the upload privacy question); on a local model it is free re-queue. The full-resolution workflow for clean marketplace output is on the <a href="/remove-background-from-product-photos/" className="text-accent underline">product-photo editor</a>; plain transparent cutouts for design work live at <a href="/transparent-background/" className="text-accent underline">make background transparent</a>.
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-10">The honest limits of doing the inference on your laptop</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            No AI marketing is served here — what you trade away with an on-device model: raw edge quality on the hardest 5% of images (server-side vendors can run bigger ensembles than a 30 MB browser file); zero generative features — no AI scene backgrounds, no &ldquo;put the bottle on a marble counter&rdquo;, because that is diffusion, not segmentation, and it cannot ship to a tab; speed is bound by your hardware, so a 1,000-image folder on a five-year-old laptop is an evening, not a minute; and Chrome on phones can run out of memory on very large JPEGs — batch 50 at a time on mobile. For most catalog work the trade is obviously worth it; if your failure rate is genuinely high, our watermark-free comparison of <a href="/remove-bg-alternative-free-no-watermark/" className="text-accent underline">remove-bg alternatives</a> covers which server-side fallbacks stay honest about it.
+          </p>
+        </article>
+      </section>
+
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <h2 className="font-heading text-2xl font-bold text-ink mb-4">Bulk or batch, the workflow is the same</h2>
         <p className="text-sub leading-relaxed mb-4">
@@ -161,10 +218,15 @@ export default function BulkBackgroundRemover() {
               { q: "Is there a bulk background remover that is truly free?", a: "Yes — BatchBG. Free tools that cap you at 1–50 images per batch are metering their server costs. A tool that runs the AI in your browser has no per-image cost to pass on, so unlimited free bulk processing is real, just rarer." },
               { q: "How many images can I remove backgrounds from at once?", a: "There is no hard limit. Practical ceilings are device memory: 8 GB RAM handles 100+ images comfortably in one queue; 16 GB+ manages 300–500. Pushing past 1,000? The <a href=\"/large-batch-background-remover/\" class=\"text-accent hover:underline\">large batch playbook</a> has the measured timing and chunking rules. You can also add more files while a batch runs. If the job is fixing rejected uploads, run the <a href=\"/bulk-background-screening/\" class=\"text-accent hover:underline\">bulk background screening</a> pass first — it flags which files actually violate platform rules, so you re-cut 80 files instead of 1,000." },
               { q: "Do I need an account or credit card?", a: "No. There is no signup, no login, and no billing. You drop images on the page and download a ZIP." },
-              { q: "Does bulk processing work offline?", a: "After the first page load caches the AI model (~30 MB), yes — subsequent bulk runs work with no internet connection at all, because all processing is local. What that on-device AI actually is — model family, failure classes, and the honest limits versus server GPU ensembles — is on the bulk background remover AI page." },
+              { q: "Does bulk processing work offline?", a: "After the first page load caches the AI model (~30 MB), yes — subsequent bulk runs work with no internet connection at all, because all processing is local. What the on-device AI actually is — model family, failure classes, and the honest limits versus server GPU ensembles — is covered in the &ldquo;What &ldquo;AI background remover&rdquo; is mechanically&rdquo; section on this page." },
               { q: "Can I get white backgrounds instead of transparent in bulk?", a: "Yes. Switch the background mode to White (pure RGB 255,255,255) before running the batch — useful for Amazon-compliant main images across a whole catalog. Want a color other than white (black for jewelry, a brand hex) in the same pass? That is the <a href=\"/bulk-background-changer/\" class=\"text-accent hover:underline\">bulk background changer</a>. See the <a href=\"/amazon-white-background/\" class=\"text-accent hover:underline\">Amazon white background</a> tool." },
               { q: "How do I keep transparency instead of a white background?", a: "Leave background mode on Transparent — you get PNGs with a real alpha channel. The dedicated workflow is on the <a href=\"/transparent-background/\" class=\"text-accent hover:underline\">bulk transparent background</a> page." },
               { q: "Is local AI quality worse than cloud services?", a: "No. BatchBG uses U²-Net-family models (standard) and BiRefNet (HD), the same model families behind most commercial removers. HD mode handles hair and fine edges; mean IoU across 500 benchmark product photos is 0.89 (standard) and 0.94 (HD)." },
+              { q: "What does the AI in a background remover actually do?", a: "Every tool in this category runs the same class of model: a saliency/segmentation network (u2-net lineage) that predicts, pixel by pixel, which pixels belong to the subject. &ldquo;AI&rdquo; is not a quality tier you can compare between brands — it is one inference pass whose only variables are the checkpoint&rsquo;s training mix and how the vendor post-processes edges." },
+              { q: "Is there a free AI bulk background remover with no upload?", a: "BatchBG ships the model itself to your browser — a ~30 MB ONNX file that runs on your CPU/GPU — so images never leave the device and nothing is metered. Server-side tools that call themselves free still upload every photo: remove.bg&rsquo;s account-free free tier outputs a 0.25 MP preview, Photoroom caps free accounts at 100 exports a month with a non-commercial licence, and Canva moved its background remover behind the Pro subscription." },
+              { q: "Why do AI cutouts fail on hair, fur, and glass?", a: "Segmentation models are trained to separate solid objects; fine translucent structures (loose hair strands, pet fur, glassware, sheer fabric) fall between the classes, so the model either keeps a halo of background or eats the wisps. This is architecture, not vendor skill — with per-image credits every bad hair cutout is $0.20–$1.29 extra, while a local model reruns free." },
+              { q: "How big is the model download, and do I need a GPU?", a: "The ONNX segmentation model is roughly 30 MB and caches after the first load, so later sessions start offline. It runs on CPU fine for tens to low hundreds of images per sitting; a GPU just speeds it up. What constrains a huge folder is RAM — split 500+ image jobs into batches of 50–100." },
+              { q: "Does remove.bg&rsquo;s shutdown change what AI background removal means for bulk users?", a: "Yes, practically. The standalone remove.bg website closes on 1 December 2026; its API moves to Leonardo.ai and its consumer flow points at Canva, where background removal is a paid feature. Teams that batched through remove.bg&rsquo;s API are choosing between Canva&rsquo;s subscription, per-credit API access, or moving the model to their own machine — the last being the only option that keeps bulk pricing flat." },
             ].map((faq, i) => (
               <details key={i} className="bg-card rounded-xl border border-line p-5 group">
                 <summary className="font-heading font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
@@ -185,10 +247,15 @@ export default function BulkBackgroundRemover() {
               { "@type": "Question", name: "Is there a bulk background remover that is truly free?", acceptedAnswer: { "@type": "Answer", text: "Yes — BatchBG. Because the AI runs in your browser instead of a server, there is no per-image cost, so bulk processing is unlimited and free with no signup." } },
               { "@type": "Question", name: "How many images can I remove backgrounds from at once?", acceptedAnswer: { "@type": "Answer", text: "No hard limit. 8 GB RAM handles 100+ images per queue; 16 GB+ handles 300–500, and you can add files while the batch runs." } },
               { "@type": "Question", name: "Do I need an account or credit card?", acceptedAnswer: { "@type": "Answer", text: "No signup, no login, no billing. Drop images and download a ZIP." } },
-              { "@type": "Question", name: "Does bulk processing work offline?", acceptedAnswer: { "@type": "Answer", text: "After the first page load caches the AI model (~30 MB), yes — subsequent bulk runs work with no internet connection at all, because all processing is local. What that on-device AI actually is — model family, failure classes, and the honest limits versus server GPU ensembles — is on the bulk background remover AI page." } },
+              { "@type": "Question", name: "Does bulk processing work offline?", acceptedAnswer: { "@type": "Answer", text: "After the first page load caches the AI model (~30 MB), yes — subsequent bulk runs work with no internet connection at all, because all processing is local. What the on-device AI actually is — model family, failure classes, and the honest limits versus server GPU ensembles — is covered in the 'What AI background remover is mechanically' section on this page." } },
               { "@type": "Question", name: "Can I get white backgrounds instead of transparent in bulk?", acceptedAnswer: { "@type": "Answer", text: "Yes — select White mode for pure RGB 255,255,255 output across the whole batch, suitable for Amazon main images." } },
               { "@type": "Question", name: "How do I keep transparency instead of a white background?", acceptedAnswer: { "@type": "Answer", text: "Leave background mode on Transparent — every image in the batch exports as a PNG with a real alpha channel. The dedicated workflow is on the bulk transparent background page." } },
               { "@type": "Question", name: "Is local AI quality worse than cloud services?", acceptedAnswer: { "@type": "Answer", text: "No. BatchBG uses U2-Net-family models (standard) and BiRefNet (HD), the same model families behind most commercial removers. HD mode handles hair and fine edges; mean IoU across 500 benchmark product photos is 0.89 (standard) and 0.94 (HD)." } },
+              { "@type": "Question", name: "What does the AI in a background remover actually do?", acceptedAnswer: { "@type": "Answer", text: "Every tool in this category runs the same class of model: a saliency/segmentation network (u2-net lineage) that predicts, pixel by pixel, which pixels belong to the subject. AI is not a quality tier between brands — it is one inference pass whose only variables are the checkpoint's training mix and how the vendor post-processes edges." } },
+              { "@type": "Question", name: "Is there a free AI bulk background remover with no upload?", acceptedAnswer: { "@type": "Answer", text: "BatchBG ships the model itself to your browser — a ~30 MB ONNX file that runs on your CPU/GPU — so images never leave the device and nothing is metered. Server-side free tiers still upload every photo and cap resolution, export counts, or licence rights." } },
+              { "@type": "Question", name: "Why do AI cutouts fail on hair, fur, and glass?", acceptedAnswer: { "@type": "Answer", text: "Segmentation models are trained to separate solid objects; fine translucent structures fall between the classes, so the model keeps a halo or eats the wisps. This is architecture, not vendor skill — with per-image credits every bad hair cutout costs extra, while a local model reruns free." } },
+              { "@type": "Question", name: "How big is the model download, and do I need a GPU?", acceptedAnswer: { "@type": "Answer", text: "The ONNX segmentation model is roughly 30 MB and caches after the first load, so later sessions start offline. It runs on CPU fine for tens to low hundreds of images; a GPU just speeds it up. What constrains a huge folder is RAM — split 500+ image jobs into batches of 50–100." } },
+              { "@type": "Question", name: "Does remove.bg's shutdown change what AI background removal means for bulk users?", acceptedAnswer: { "@type": "Answer", text: "Yes, practically. The standalone remove.bg website closes on 1 December 2026; its API moves to Leonardo.ai and its consumer flow points at Canva, where background removal is a paid feature. Moving the model to your own machine is the only option that keeps bulk pricing flat." } },
             ],
           }),
         }} />
