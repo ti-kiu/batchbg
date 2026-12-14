@@ -1,3 +1,11 @@
+/bulk-background-remover-ai
+  Location: https://batchbg.com/bulk-background-remover/
+  Status: 301
+
+/bulk-background-remover-ai/
+  Location: https://batchbg.com/bulk-background-remover/
+  Status: 301
+
 /*
   Link: </.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc", </llms.txt>; rel="service-doc", </.well-known/agent-card.json>; rel="describedby"
 
