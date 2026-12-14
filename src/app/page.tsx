@@ -568,6 +568,10 @@ export default function Home() {
             <h3 className="font-heading font-semibold text-lg text-ink mb-2">Bulk Background Screening — check before you fix</h3>
             <p className="text-sm text-sub">Scan a full catalog first and flag which photos actually need background work, before you process anything.</p>
           </a>
+          <a href="/bulk-background-remover/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
+            <h3 className="font-heading font-semibold text-lg text-ink mb-2">Bulk Background Remover — built for large batches</h3>
+            <p className="text-sm text-sub">Remove bg in bulk: queue hundreds of photos, the local AI cuts every background on your device, and one ZIP comes back. Free, no signup.</p>
+          </a>
         </div>
       </section>
 
