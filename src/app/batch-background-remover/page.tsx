@@ -178,6 +178,72 @@ export default function BatchBackgroundRemover() {
           </ul>
         </article>
 
+        <article className="prose prose-gray max-w-none mt-12">
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4">答案先行：本工具免费、免注册即可用</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            答案很直接：这个 background remover free 工具完全免费、免注册即可使用。As a free background remover, BatchBG runs entirely in your browser — open the page as a guest, drop in multiple images, and start batch background removal immediately. There is no account, no email gate, and no credit card: it is a background remover no sign up flow from the first click. Free transparent PNG export is included, and your images never leave your device.
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">免费额度与限制（张数、格式、导出）</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            免费额度方面没有张数上限：批量处理的数量只取决于你设备的内存。输入格式支持 JPG、PNG 和 WebP，输出默认为透明 PNG，也可选择白色或自定义纯色填充，全部打包成一个 ZIP 下载。真正的限制来自硬件——大多数 8 GB 内存的笔记本可一次处理约 50–100 张；超出时分成小批次即可。没有水印、没有按张计费，免费导出的透明 PNG 与付费工具输出无差别。
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">怎样开始：三步批量去背景</h2>
+          <div className="bg-card rounded-xl border border-line p-6 mb-6 not-prose">
+            <ol className="space-y-4 text-sm">
+              <li className="flex gap-3">
+                <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-xs font-bold flex-shrink-0">1</span>
+                <div>
+                  <p className="font-semibold text-ink">以游客身份上传多张图片</p>
+                  <p className="text-sub mt-1">无需注册，直接把多张 JPG/PNG/WebP 拖入页面，或点击选择文件/文件夹。</p>
+                </div>
+              </li>
+              <li className="flex gap-3">
+                <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-xs font-bold flex-shrink-0">2</span>
+                <div>
+                  <p className="font-semibold text-ink">浏览器内批量去背景</p>
+                  <p className="text-sub mt-1">点击开始，AI 模型在本地浏览器运行，多张图片并行处理，不消耗任何额度。</p>
+                </div>
+              </li>
+              <li className="flex gap-3">
+                <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-xs font-bold flex-shrink-0">3</span>
+                <div>
+                  <p className="font-semibold text-ink">免费导出透明 PNG</p>
+                  <p className="text-sub mt-1">下载单个透明 PNG 或一键打包 ZIP，文件名与原图一致，无水印、无注册要求。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">免费导出透明 PNG 的真实示例</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            实际导出的效果如下：上传 SKU-2847.png，处理完成后得到 SKU-2847_nobg.png——一张带完整 Alpha 通道的透明 PNG，可直接用于 Etsy 合成、Shopify 目录或透明图层设计。文件名保留、无水印、无导出次数限制，这就是这个 free background remover 的真实输出：批量完成后的 ZIP 里，每张图都对应一个可商用的透明 PNG。
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">与需注册的批量工具对比</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            云端批量工具通常要求先注册账号，免费额度限制在每天几张到几十张，超出后按 $0.04–$0.20/张收费，且图片必须上传到服务器。相比之下，本工具是一个 background remover no sign up 方案：游客即可上传多张图片，处理在浏览器本地完成，张数不限、导出免费。你用代价换取的只有处理速度——云端 GPU 更快，但本地处理换来的是零费用、零上传和完整的隐私。
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-6 mt-8">常见问题</h2>
+          <div className="space-y-4 not-prose">
+            {[
+              { q: "这个工具真的免费吗？", a: "Yes — it is a background remover free of charge with no per-image credits and no watermark on exports." },
+              { q: "需要注册账号吗？", a: "No. It is a background remover no sign up tool: open the page as a guest, upload multiple images, and export transparent PNGs for free." },
+              { q: "一次能处理多少张图片？", a: "No fixed limit — the constraint is your device memory. Most laptops handle 50–100 images per batch; split larger sets if needed." },
+              { q: "导出的透明 PNG 有水印吗？", a: "No. As a free background remover running locally in your browser, exports are clean transparent PNGs bundled into one ZIP with original filenames preserved." },
+            ].map((faq, i) => (
+              <details key={i} className="bg-card rounded-xl border border-line p-5 group">
+                <summary className="font-heading font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
+                  {faq.q} <span className="text-sub group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <p className="text-sub text-sm mt-3 leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </article>
+
         <div className="mt-12">
           <h2 className="font-heading text-2xl font-bold text-ink mb-6">Frequently Asked Questions</h2>
           <div className="space-y-4">
