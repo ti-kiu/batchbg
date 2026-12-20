@@ -144,7 +144,7 @@ export default function ShopifyBannerSize() {
         </p>
         <ol className="list-decimal pl-6 text-sub space-y-3 mb-6">
           <li><strong className="text-ink">Export one master per campaign</strong> at 2:1 or 16:9, whatever the tallest target section is.</li>
-          <li><strong className="text-ink">Batch resize the family</strong> with the <a href="/bulk-image-resizer-shopify/" className="text-accent underline">bulk image resizer</a> — long edge 2400–2560 px, ratios locked to the table above; use crop-to-fill for the short promo strips rather than fit, which letterboxes.</li>
+          <li><strong className="text-ink">Batch resize the family</strong> with the <a href="/bulk-image-resizer/" className="text-accent underline">bulk image resizer</a> — long edge 2400–2560 px, ratios locked to the table above; use crop-to-fill for the short promo strips rather than fit, which letterboxes.</li>
           <li><strong className="text-ink">Compress to the byte target</strong> (quality 80 JPEG, or <a href="/transparent-background/" className="text-accent underline">transparent PNG</a> only where the section shows the page background through the art) with the batch compressor in the same pass.</li>
           <li><strong className="text-ink">Verify the safe zone</strong> by opening each file at 800 px width — if the headline still reads, mobile crop will not eat it.</li>
           <li><strong className="text-ink">Upload in batches of ≤200 files</strong>, publish, and re-check every section on an actual phone, not the theme editor&rsquo;s desktop preview.</li>
@@ -164,7 +164,7 @@ export default function ShopifyBannerSize() {
         </div>
 
         <p className="text-sub text-sm leading-relaxed mt-10 border-t pt-6">
-          Prepping a seasonal banner set? Size the family with the <a href="/bulk-image-resizer-shopify/" className="text-accent underline">Shopify-sized bulk resizer</a>, compress below the LCP budget with the <a href="/batch-image-compressor/" className="text-accent underline">batch compressor</a>, and if your store is also fighting &ldquo;storage limit reached&rdquo;, sweep old campaign art per the <a href="/shopify-file-storage-limit/" className="text-accent underline">file storage guide</a>.
+          Prepping a seasonal banner set? Size the family with the <a href="/bulk-image-resizer/" className="text-accent underline">Shopify-sized bulk resizer</a>, compress below the LCP budget with the <a href="/batch-image-compressor/" className="text-accent underline">batch compressor</a>, and if your store is also fighting &ldquo;storage limit reached&rdquo;, sweep old campaign art per the <a href="/shopify-file-storage-limit/" className="text-accent underline">file storage guide</a>.
         </p>
       </article>
     </>

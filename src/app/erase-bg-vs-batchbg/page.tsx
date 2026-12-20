@@ -116,7 +116,7 @@ export default function EraseBgVsBatchBG() {
             </table>
           </div>
           <p className="text-sub leading-relaxed mb-4">
-            The $50 erase.bg pack looks cheap per image until you notice the unit of value: you are paying <em>per successful removal</em>, including the ones you re-run after an edge-case miss on fur or transparent glass. A local tool spends only compute you already own — a bad cut costs a re-run, not a credit burned. That is also why <a href="/remove-bg-alternative-free-no-watermark/" className="text-accent hover:underline">the &ldquo;free, no watermark, full resolution&rdquo; triangle</a> only closes on the local side: every cloud vendor must meter something.
+            The $50 erase.bg pack looks cheap per image until you notice the unit of value: you are paying <em>per successful removal</em>, including the ones you re-run after an edge-case miss on fur or transparent glass. A local tool spends only compute you already own — a bad cut costs a re-run, not a credit burned. That is also why <a href="/remove-bg-alternative/" className="text-accent hover:underline">the &ldquo;free, no watermark, full resolution&rdquo; triangle</a> only closes on the local side: every cloud vendor must meter something.
           </p>
 
           <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-10">Where Erase.bg Honestly Wins</h2>

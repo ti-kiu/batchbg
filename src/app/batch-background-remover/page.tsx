@@ -92,7 +92,7 @@ export default function BatchBackgroundRemover() {
                 <span className="w-7 h-7 rounded-full bg-success text-white flex items-center justify-center text-xs font-bold flex-shrink-0">4</span>
                 <div>
                   <p className="font-semibold text-ink">Click &quot;Remove Backgrounds&quot;</p>
-                  <p className="text-sub mt-1">The AI model loads once (≈30 MB) then processes images in parallel. A 100-image batch typically finishes in 2–4 minutes depending on your device.</p>
+                  <p className="text-sub mt-1">The AI model loads once (≈42 MB) then processes images in parallel. A 100-image batch runs unattended while you do something else; total time scales with your device.</p>
                 </div>
               </li>
               <li className="flex gap-3">
@@ -187,7 +187,7 @@ export default function BatchBackgroundRemover() {
               { q: "Is there a limit on batch size?", a: "No hard limit. Process as many images as your device memory allows. Most laptops with 8 GB RAM handle 100+ images without issues. Devices with 16 GB+ can process 300+ images in a single batch." },
               { q: "Can I add more images to a running batch?", a: "Yes. Click '+ Add More' in the action bar to add more files to the queue while processing is in progress. New images are appended to the current batch." },
               { q: "Which background mode should I use for Amazon?", a: "Select 'White' mode for Amazon main images. It outputs pure RGB 255,255,255 — the exact value Amazon's automated checker validates. Use 'Transparent' for secondary images you plan to composite." },
-              { q: "Does it work offline?", a: "After the first page load, the AI model is cached in your browser. Subsequent sessions work offline as long as you don't clear your browser cache. The model download is approximately 30 MB." },
+              { q: "Does it work offline?", a: "After the first page load, the AI model is cached in your browser. Subsequent sessions work offline as long as you don't clear your browser cache. The model download is approximately 42 MB." },
             ].map((faq, i) => (
               <details key={i} className="bg-card rounded-xl border border-line p-5 group">
                 <summary className="font-heading font-semibold text-ink cursor-pointer list-none flex items-center justify-between">
@@ -209,7 +209,7 @@ export default function BatchBackgroundRemover() {
               { "@type": "Question", name: "Is there a limit on batch size?", acceptedAnswer: { "@type": "Answer", text: "No hard limit. Process as many images as your device memory allows. Most laptops with 8 GB RAM handle 100+ images without issues. Devices with 16 GB+ can process 300+ images in a single batch." } },
               { "@type": "Question", name: "Can I add more images to a running batch?", acceptedAnswer: { "@type": "Answer", text: "Yes. Click '+ Add More' in the action bar to add more files to the queue while processing is in progress. New images are appended to the current batch." } },
               { "@type": "Question", name: "Which background mode should I use for Amazon?", acceptedAnswer: { "@type": "Answer", text: "Select 'White' mode for Amazon main images. It outputs pure RGB 255,255,255 — the exact value Amazon's automated checker validates. Use 'Transparent' for secondary images you plan to composite." } },
-              { "@type": "Question", name: "Does it work offline?", acceptedAnswer: { "@type": "Answer", text: "After the first page load, the AI model is cached in your browser. Subsequent sessions work offline as long as you don't clear your browser cache. The model download is approximately 30 MB." } },
+              { "@type": "Question", name: "Does it work offline?", acceptedAnswer: { "@type": "Answer", text: "After the first page load, the AI model is cached in your browser. Subsequent sessions work offline as long as you don't clear your browser cache. The model download is approximately 42 MB." } },
             ],
           }),
         }} />

@@ -68,7 +68,7 @@ curl -X POST https://batchbg.com/api/compress \
 - **Technology**: ONNX Runtime Web (WebAssembly)
 - **Model**: U2-Net for background segmentation
 - **Browser Support**: Chrome, Firefox, Safari, Edge (modern versions)
-- **Privacy**: Zero data collection, all processing local
+- **Privacy**: Images processed entirely in the local browser, never uploaded; the site uses anonymous usage statistics (Plausible, GA4, Microsoft Clarity) — see the Privacy Policy
 
 ## Contact
 - Website: https://batchbg.com

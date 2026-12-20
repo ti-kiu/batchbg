@@ -243,8 +243,7 @@ export default function Home() {
           Who Uses BatchBG?
         </h2>
         <p className="text-body text-center mb-8">
-          From solo Etsy sellers to agencies processing thousands of product
-          images per week.
+          From solo Etsy sellers to agencies processing large product catalogs.
         </p>
         {/* Key data points */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -263,15 +262,15 @@ export default function Home() {
             </p>
           </div>
           <div className="text-center bg-card rounded-lg border border-line p-4">
-            <div className="text-2xl font-bold text-[#0F70E6]">0.89 IoU</div>
+            <div className="text-2xl font-bold text-[#0F70E6]">0 uploads</div>
             <p className="text-xs text-body mt-1">
-              Segmentation accuracy of u2netp across 500 product image benchmarks (u2netp benchmark)
+              The AI model runs in your browser tab — images never leave your device
             </p>
           </div>
           <div className="text-center bg-card rounded-lg border border-line p-4">
-            <div className="text-2xl font-bold text-[#0F70E6]">310ms</div>
+            <div className="text-2xl font-bold text-[#0F70E6]">No caps</div>
             <p className="text-xs text-body mt-1">
-              Per-image inference time on standard hardware (u2netp benchmark)
+              Unlimited images and batches, no credits, no signup, no expiry
             </p>
           </div>
         </div>
@@ -490,8 +489,8 @@ export default function Home() {
           How We Compare
         </h2>
         <p className="text-body text-center mb-8">
-          Independent benchmarks against leading background removal tools on
-          standard product photography datasets. Curious what a credit-based tool
+          How BatchBG stacks up against the leading background removal tools on
+          the things that matter for catalog work: privacy, cost, and batch limits. Curious what a credit-based tool
           charges for the same job? The{" "}
           <a href="/erase-bg-vs-batchbg/" className="text-accent hover:underline">Erase.bg vs BatchBG</a>{" "}
           cost math covers 50, 200, and 1,000-image batches.
@@ -504,7 +503,7 @@ export default function Home() {
                   Metric
                 </th>
                 <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                  BatchBG (u2netp)
+                  BatchBG
                 </th>
                 <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   remove.bg
@@ -516,27 +515,27 @@ export default function Home() {
             </thead>
             <tbody className="text-body">
               <tr className="border-b border-line">
-                <td className="py-3 px-4 font-medium text-heading">Mean IoU (500 images)</td>
+                <td className="py-3 px-4 font-medium text-heading">Cost per 1,000 images</td>
                 <td className="py-3 px-4 text-center">
-                  <span className="bg-green-bg text-green font-semibold px-2 py-0.5 rounded text-xs">0.89</span>
+                  <span className="bg-green-bg text-green font-semibold px-2 py-0.5 rounded text-xs">$0</span>
                 </td>
-                <td className="py-3 px-4 text-center">0.91</td>
-                <td className="py-3 px-4 text-center">0.87</td>
+                <td className="py-3 px-4 text-center">Was credit-metered before shutdown</td>
+                <td className="py-3 px-4 text-center">Requires Canva Pro</td>
               </tr>
               <tr className="border-b border-line">
-                <td className="py-3 px-4 font-medium text-heading">Inference latency</td>
+                <td className="py-3 px-4 font-medium text-heading">Batch limits</td>
                 <td className="py-3 px-4 text-center">
-                  <span className="bg-green-bg text-green font-semibold px-2 py-0.5 rounded text-xs">310ms</span>
+                  <span className="bg-green-bg text-green font-semibold px-2 py-0.5 rounded text-xs">None</span>
                 </td>
-                <td className="py-3 px-4 text-center">~500ms (API round-trip)</td>
-                <td className="py-3 px-4 text-center">~350ms</td>
+                <td className="py-3 px-4 text-center">Capped plans</td>
+                <td className="py-3 px-4 text-center">No true bulk mode</td>
               </tr>
               <tr className="border-b border-line">
-                <td className="py-3 px-4 font-medium text-heading">Hair detail preservation</td>
+                <td className="py-3 px-4 font-medium text-heading">Fine detail (hair, fur, glass)</td>
                 <td className="py-3 px-4 text-center">
-                  <span className="bg-green-bg text-green font-semibold px-2 py-0.5 rounded text-xs">Excellent</span>
+                  <span className="bg-green-bg text-green font-semibold px-2 py-0.5 rounded text-xs">Good — server ensembles still lead on the hardest shots</span>
                 </td>
-                <td className="py-3 px-4 text-center">Excellent</td>
+                <td className="py-3 px-4 text-center">Very good</td>
                 <td className="py-3 px-4 text-center">Good</td>
               </tr>
               <tr>
@@ -562,9 +561,9 @@ export default function Home() {
             <h3 className="font-heading font-semibold text-lg text-ink mb-2">Batch Background Remover — whole-folder workflow</h3>
             <p className="text-sm text-sub">Drop an entire folder, get a ZIP back with every background removed and your SKU filenames kept.</p>
           </a>
-          <a href="/bulk-background-screening/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
-            <h3 className="font-heading font-semibold text-lg text-ink mb-2">Bulk Background Screening — check before you fix</h3>
-            <p className="text-sm text-sub">Scan a full catalog first and flag which photos actually need background work, before you process anything.</p>
+          <a href="/bulk-image-resizer/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
+            <h3 className="font-heading font-semibold text-lg text-ink mb-2">Bulk Image Resizer — hit marketplace specs</h3>
+            <p className="text-sm text-sub">Batch a whole folder to exact pixel sizes (1000, 2048, or your own spec) with filename mapping kept intact.</p>
           </a>
         </div>
       </section>
@@ -685,25 +684,25 @@ export default function Home() {
               <div className="text-3xl mb-2">📜</div>
               <h3 className="font-bold text-heading text-sm mb-1">Open Source Model</h3>
               <p className="text-body text-xs leading-relaxed">
-                Uses the u2netp segmentation model released under the Apache 2.0
+                Uses the Silueta segmentation model (U²-Net family) released under the Apache 2.0
                 license. Fully auditable, no proprietary black boxes.
               </p>
             </div>
             <div className="text-center p-4">
               <div className="text-3xl mb-2">👥</div>
-              <h3 className="font-bold text-heading text-sm mb-1">Trusted Worldwide</h3>
+              <h3 className="font-bold text-heading text-sm mb-1">Built for Sellers</h3>
               <p className="text-body text-xs leading-relaxed">
-                Trusted by e-commerce sellers, photographers, and agencies
-                processing product images for Amazon, Etsy, and Shopify.
+                Designed around e-commerce workflows — Amazon, Etsy, and Shopify
+                listing specs, bulk folders, and SKU-safe filenames.
               </p>
             </div>
             <div className="text-center p-4">
               <div className="text-3xl mb-2">🔒</div>
-              <h3 className="font-bold text-heading text-sm mb-1">Privacy Guaranteed</h3>
+              <h3 className="font-bold text-heading text-sm mb-1">Privacy First</h3>
               <p className="text-body text-xs leading-relaxed">
-                Zero data collection. No cookies, no trackers, no server uploads.
-                All processing happens on your device — verifiable by
-                disconnecting from the internet.
+                Your images are processed only in your local browser and never
+                uploaded. The site uses anonymous usage statistics (see our
+                Privacy Policy).
               </p>
             </div>
           </div>
@@ -717,7 +716,7 @@ export default function Home() {
           <a href="/blog/best-bulk-background-remover-2026/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
             <p className="text-sm text-sub mb-2">September 18, 2026 · 8 min read</p>
             <h3 className="font-heading font-semibold text-lg text-ink mb-2">Best Bulk Background Remover Tools in 2026 — Tested & Compared</h3>
-            <p className="text-sm text-sub">We tested 8 popular tools on 50 product photos. Real speed benchmarks, quality comparisons, and pricing breakdowns.</p>
+            <p className="text-sm text-sub">Popular bulk tools compared on what matters for catalogs: batch limits, pricing model, edge quality, and privacy.</p>
           </a>
           <a href="/blog/remove-bg-shutting-down-migration/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
             <p className="text-sm text-sub mb-2">Updated December 9, 2026 · 6 min read</p>

@@ -108,19 +108,19 @@ export default function BestBulkBgRemover2026() {
           Best Bulk Background Remover Tools in 2026 — Tested &amp; Compared
         </h1>
         <p className="text-sub text-lg leading-relaxed">
-          We tested 8 popular bulk background removal tools on the same set of 50 product photos. Here is what we found — including which &quot;free&quot; tools are not actually free.
+          We compared the popular bulk background removal tools on batch limits, pricing, output quality, and privacy. Here is what stands out — including which &quot;free&quot; tools are not actually free.
         </p>
       </div>
 
       <div className="prose prose-gray max-w-none">
         <h2 className="font-heading text-2xl font-bold text-ink mb-4">Why We Tested These Tools</h2>
         <p className="text-sub leading-relaxed mb-4">
-          Every e-commerce seller eventually faces the same problem: you have 50+ product photos and need clean white backgrounds for all of them. The &quot;background remover&quot; market is crowded — a Google search returns dozens of options — but most tools are designed for single-image use. Batch support is often an afterthought, hidden behind paywalls, or artificially limited. We wanted to find out which tools actually handle bulk workflows well, which ones hide limits behind &quot;free&quot; labels, and where the real value is for sellers processing images at scale. We tested each tool on the same hardware, same images, and same internet connection to give you an apples-to-apples comparison.
+          Every e-commerce seller eventually faces the same problem: you have 50+ product photos and need clean white backgrounds for all of them. The &quot;background remover&quot; market is crowded — a Google search returns dozens of options — but most tools are designed for single-image use. Batch support is often an afterthought, hidden behind paywalls, or artificially limited. We wanted to find out which tools actually handle bulk workflows well, which ones hide limits behind &quot;free&quot; labels, and where the real value is for sellers processing images at scale. The comparison focuses on documented limits and repeated hands-on use rather than a controlled lab benchmark.
         </p>
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">How We Tested</h2>
         <p className="text-sub leading-relaxed mb-4">
-          We used a standardized test set of 50 product photos: 20 electronics (gadgets, cables, accessories), 15 fashion items (clothing, shoes, bags), 10 food products (packaged goods, bottles), and 5 handcrafted items (jewelry, ceramics). Each image was shot at 2000×2000 px on a mix of white, gray, and colored backgrounds. We measured: processing time for the full batch, edge quality (manual review on a 1–5 scale), filename preservation, pricing transparency, and privacy (whether images left the device).
+          Our evaluation criteria: batch and folder support, pricing model beyond the headline number, edge quality on typical product shots, filename preservation, and privacy (whether images leave the device). Where a tool publishes hard limits we cite them; where quality is subjective we describe it rather than score it.
         </p>
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">The Tools We Tested</h2>

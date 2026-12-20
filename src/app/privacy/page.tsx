@@ -21,8 +21,8 @@ export default function Privacy() {
         </div>
         <div>
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">Data We Collect</h2>
-          <p>We collect anonymous usage analytics (page views, feature usage) through <strong>Plausible Analytics</strong>, a privacy-friendly, cookieless analytics platform. Plausible does not use cookies, does not track users across websites, and does not collect personal data. All analytics data is aggregated and cannot identify individual users.</p>
-          <p>We do not collect: your images, filenames, IP addresses, browser fingerprints, or any personally identifiable information.</p>
+          <p>We collect anonymous usage analytics (page views, feature usage) through three services: <strong>Plausible Analytics</strong> (privacy-friendly and cookieless — no personal data, aggregated only), <strong>Google Analytics 4</strong> (aggregate pageviews and audience demographics), and <strong>Microsoft Clarity</strong> (session recording and heatmaps, privacy-filtered by default). None of them sees your images — all image processing stays in your browser.</p>
+          <p>We do not collect: your images, filenames, or any content of the files you process.</p>
         </div>
         <div>
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">Cookies</h2>
@@ -66,7 +66,7 @@ export default function Privacy() {
         </div>
         <div>
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">Data Retention</h2>
-          <p>We do not retain any user data. Analytics data is aggregated and stored by Plausible Analytics for 12 months, after which it is automatically deleted. No personal data is stored on our servers.</p>
+          <p>We do not retain any user data on our servers. Plausible keeps aggregated analytics for 12 months before automatic deletion; Google Analytics 4 and Microsoft Clarity retain data under their own published retention policies. No image data is stored anywhere — it never leaves your device.</p>
         </div>
         <div>
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">Children&apos;s Privacy</h2>

@@ -43,7 +43,7 @@ Reduce file sizes while maintaining visual quality. Supports:
 - **AI Runtime**: ONNX Runtime Web (WebAssembly)
 - **Model**: U2-Net (Universal Segmentation Network)
 - **Processing**: 100% client-side
-- **Privacy**: Zero server uploads, zero data collection
+- **Privacy**: Zero server uploads for images; the site uses anonymous usage statistics (Plausible, GA4, Microsoft Clarity) — see the Privacy Policy
 
 ## API Reference
 
@@ -159,8 +159,8 @@ curl -X POST https://batchbg.com/api/compress \
 
 ### Data Handling
 - **Zero Uploads**: Images processed locally
-- **No Tracking**: No analytics or telemetry
-- **No Cookies**: No persistent storage
+- **No Image Tracking**: Analytics (Plausible, GA4, Clarity) measure page usage only; image content never leaves the browser
+- **Cookies**: None set by BatchBG itself; analytics tools may set their own (see Privacy Policy)
 - **No Accounts**: No registration required
 
 ### Security Features

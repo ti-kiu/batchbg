@@ -27,6 +27,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="google-site-verification" content="BcgXSHOsrKZGKJ2CkS9DXxujm4VFaJoG-aNDPigoJtI" />
         <meta name="msvalidate.01" content="8D5AE51845CFE08F58F54A68CFF76D57" />
         <meta name="mitgo-verification" content="de01d27f-55eb-41ba-8f69-0ccea92048d5" />
+        <meta name="google-adsense-account" content="ca-pub-8873531826264665" />
+        {/* eslint-disable-next-line @next/next/no-sync-script-to-child */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8873531826264665"
+          crossOrigin="anonymous"
+        ></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${analyticsTags.clarity}");`,
@@ -164,7 +171,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Privacy notice banner */}
         <div id="privacy-banner" className="fixed bottom-0 left-0 right-0 bg-white border-t border-line p-3 text-center text-xs text-sub z-50">
           <p>
-            🔒 BatchBG processes images locally in your browser. We use Plausible (cookieless) and Google Analytics 4 for anonymous usage statistics.{" "}
+            🔒 BatchBG processes images locally in your browser. We use Plausible (cookieless), Google Analytics 4, and Microsoft Clarity for anonymous usage statistics. Images themselves never leave your device.{" "}
             <a href="/privacy/" className="text-accent hover:underline">Privacy Policy</a>
           </p>
         </div>

@@ -114,7 +114,7 @@ export default function ProductPhotos() {
             </div>
           </div>
           <p className="text-sub leading-relaxed mb-4">
-            Amazon rejects images that fail these checks — and suppressed listings lose search ranking within 24 hours. BatchBG&apos;s White mode outputs exactly RGB 255,255,255, matching Amazon&apos;s automated validation. See our <a href="/amazon-white-background/" className="text-accent hover:underline">Amazon white background</a> guide for full requirements, or jump to the <a href="/product-photo-background-remover/" className="text-accent hover:underline">marketplace spec table</a> for Walmart, eBay, Etsy and Shopify values side by side.
+            Amazon rejects images that fail these checks — and suppressed listings lose search ranking within 24 hours. BatchBG&apos;s White mode outputs exactly RGB 255,255,255, matching Amazon&apos;s automated validation. See our <a href="/amazon-white-background/" className="text-accent hover:underline">Amazon white background</a> guide for full requirements, or jump to the marketplace spec table for Walmart, eBay, Etsy and Shopify values side by side.
           </p>
 
           <h3 className="font-heading text-xl font-semibold text-ink mb-3 mt-8">Etsy &amp; Shopify Photo Tips</h3>

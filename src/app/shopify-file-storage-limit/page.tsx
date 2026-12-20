@@ -83,7 +83,7 @@ export default function ShopifyFileStorageLimit() {
           Shopify Storage Space: What the Limit Really Counts
         </h1>
         <p className="text-sub text-lg leading-relaxed mb-6">
-          Shopify gives every store a hard GB cap — <strong className="text-ink">100&nbsp;GB on Basic, 300&nbsp;GB on Grow, 500&nbsp;GB on Advanced, 1&nbsp;TB on Plus, 10&nbsp;TB on Enterprise</strong> — and nearly all of it is eaten by images that were never resized. Product photos <em>do</em> count against the limit, the $100/month extra terabyte is reserved for Plus and Enterprise only, and the fix for a &ldquo;You&rsquo;ve reached the file storage limit for your plan&rdquo; error is almost never deletion — it is running the catalog through a <a href="/bulk-image-resizer-shopify/" className="text-accent underline">bulk resizer</a> to 2048&nbsp;px and quality&nbsp;80 before re-upload.
+          Shopify gives every store a hard GB cap — <strong className="text-ink">100&nbsp;GB on Basic, 300&nbsp;GB on Grow, 500&nbsp;GB on Advanced, 1&nbsp;TB on Plus, 10&nbsp;TB on Enterprise</strong> — and nearly all of it is eaten by images that were never resized. Product photos <em>do</em> count against the limit, the $100/month extra terabyte is reserved for Plus and Enterprise only, and the fix for a &ldquo;You&rsquo;ve reached the file storage limit for your plan&rdquo; error is almost never deletion — it is running the catalog through a <a href="/bulk-image-resizer/" className="text-accent underline">bulk resizer</a> to 2048&nbsp;px and quality&nbsp;80 before re-upload.
         </p>
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">The storage table, straight from Shopify</h2>
@@ -138,7 +138,7 @@ export default function ShopifyFileStorageLimit() {
           <li>Keep the untouched masters outside Shopify — external drive or R2 — as your archival copy, since the platform gives you no version history once a file is deleted.</li>
         </ul>
         <p className="text-sub leading-relaxed mb-4">
-          Math check on a 500-SKU store with 4 images each: 2,000 masters × 10&nbsp;MB ≈ 20&nbsp;GB, versus 2,000 resized files × 250&nbsp;KB ≈ 0.5&nbsp;GB. That single conversion is 40× less footprint and still keeps every image above the 800&nbsp;px zoom threshold. Full dimension rules (square vs. fit, the 250-file upload cap, filename slugs) are covered in the <a href="/blog/shopify-product-image-size-guide/" className="text-accent underline">Shopify image size guide</a> and the <a href="/bulk-image-resizer-shopify/" className="text-accent underline">bulk resizer walkthrough</a>.
+          Math check on a 500-SKU store with 4 images each: 2,000 masters × 10&nbsp;MB ≈ 20&nbsp;GB, versus 2,000 resized files × 250&nbsp;KB ≈ 0.5&nbsp;GB. That single conversion is 40× less footprint and still keeps every image above the 800&nbsp;px zoom threshold. Full dimension rules (square vs. fit, the 250-file upload cap, filename slugs) are covered in the <a href="/blog/shopify-product-image-size-guide/" className="text-accent underline">Shopify image size guide</a> and the <a href="/bulk-image-resizer/" className="text-accent underline">bulk resizer walkthrough</a>.
         </p>
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-10">Frequently Asked Questions</h2>
@@ -152,7 +152,7 @@ export default function ShopifyFileStorageLimit() {
         </div>
 
         <p className="text-sub text-sm leading-relaxed mt-10 border-t pt-6">
-          Drowning in 12 MB masters? Prep the replacement batch locally with the <a href="/bulk-image-resizer-shopify/" className="text-accent underline">Shopify-sized bulk resizer</a>, compress in the same pass with the <a href="/batch-image-compressor/" className="text-accent underline">batch compressor</a>, or revisit <a href="/blog/how-to-make-a-png-transparent-without-photoshop/" className="text-accent underline">transparent cutouts without Photoshop</a> if you are reformatting the catalog anyway.
+          Drowning in 12 MB masters? Prep the replacement batch locally with the <a href="/bulk-image-resizer/" className="text-accent underline">Shopify-sized bulk resizer</a>, compress in the same pass with the <a href="/batch-image-compressor/" className="text-accent underline">batch compressor</a>, or revisit <a href="/blog/how-to-make-a-png-transparent-without-photoshop/" className="text-accent underline">transparent cutouts without Photoshop</a> if you are reformatting the catalog anyway.
         </p>
       </article>
     </>

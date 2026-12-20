@@ -142,7 +142,7 @@ export default function PhotoroomPricingAlternative() {
                 <tr>
                   <td className="p-3 font-semibold text-ink">Client / sensitive photos</td>
                   <td className="p-3">Every file uploads to Photoroom servers under their retention policy.</td>
-                  <td className="p-3">Files never leave the browser — see the <a href="/remove-bg-alternative-free-no-watermark/" className="text-accent hover:underline">free, no-watermark comparison</a>.</td>
+                  <td className="p-3">Files never leave the browser — see the <a href="/remove-bg-alternative/" className="text-accent hover:underline">free, no-watermark comparison</a>.</td>
                 </tr>
               </tbody>
             </table>

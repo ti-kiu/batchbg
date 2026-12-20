@@ -9,7 +9,7 @@ const faqData = [
   },
   {
     q: "Is there a free AI bulk background remover with no upload?",
-    a: "BatchBG ships the model itself to your browser — a ~30 MB ONNX file that runs on your CPU/GPU — so images never leave the device and nothing is metered. Server-side tools that call themselves free still upload every photo: remove.bg's account-free free tier outputs a 0.25 MP preview (roughly 625×400 px), Photoroom caps free accounts at 100 exports a month and forbids commercial use on the free licence, and Canva moved its background remover behind the Pro subscription (about $12.99/month) as remove.bg winds down.",
+    a: "BatchBG ships the model itself to your browser — a ~42 MB ONNX file that runs on your CPU/GPU — so images never leave the device and nothing is metered. Server-side tools that call themselves free still upload every photo: remove.bg's account-free free tier outputs a 0.25 MP preview (roughly 625×400 px), Photoroom caps free accounts at 100 exports a month and forbids commercial use on the free licence, and Canva moved its background remover behind the Pro subscription (about $12.99/month) as remove.bg winds down.",
   },
   {
     q: "Why do AI cutouts fail on hair, fur, and glass?",
@@ -21,21 +21,21 @@ const faqData = [
   },
   {
     q: "How big is the model I download, and does my laptop need a GPU?",
-    a: "The ONNX segmentation model is roughly 30 MB and caches after the first load, so later sessions start offline. It runs on CPU fine for tens to low hundreds of images per sitting (seconds per image on a modern laptop); a GPU just speeds it up. What actually constrains a huge folder is RAM — split 500+ image jobs into batches of 50–100 rather than expecting one browser tab to hold the whole queue.",
+    a: "The ONNX segmentation model is roughly 42 MB and caches after the first load, so later sessions start offline. It runs on CPU fine for tens to low hundreds of images per sitting (seconds per image on a modern laptop); a GPU just speeds it up. What actually constrains a huge folder is RAM — split 500+ image jobs into batches of 50–100 rather than expecting one browser tab to hold the whole queue.",
   },
 ];
 
 export const metadata: Metadata = {
   title: "Bulk Background Remover AI — Free, No Upload, No Credits | BatchBG",
   description:
-    "An AI background remover that runs on your own device: one ~30 MB model, unlimited images, no credits, no sign-up, full-resolution export. Plus what server-side AI tiers really give you free in 2026 (remove.bg, Canva, Photoroom, Adobe).",
+    "An AI background remover that runs on your own device: one ~42 MB model, unlimited images, no credits, no sign-up, full-resolution export. Plus what server-side AI tiers really give you free in 2026 (remove.bg, Canva, Photoroom, Adobe).",
   keywords:
     "bulk background remover ai free, ai background removal batch, ai background remover no upload, background remover ai free unlimited, on-device ai background removal",
   alternates: { canonical: "https://batchbg.com/bulk-background-remover-ai/" },
   openGraph: {
     title: "Bulk Background Remover AI — The Model Runs on Your Machine",
     description:
-      "Same class of segmentation AI the paid clouds use, shipped as a 30 MB browser model: no credits, no caps, no uploads. With the verified 2026 free-tier numbers for remove.bg, Canva, Photoroom, and Adobe Express.",
+      "Same class of segmentation AI the paid clouds use, shipped as a 42 MB browser model: no credits, no caps, no uploads. With the verified 2026 free-tier numbers for remove.bg, Canva, Photoroom, and Adobe Express.",
     url: "https://batchbg.com/bulk-background-remover-ai/",
     siteName: "BatchBG",
     type: "article",
@@ -84,7 +84,7 @@ export default function BulkBackgroundRemoverAI() {
             Bulk Background Remover AI
           </h1>
           <p className="text-sub text-lg max-w-2xl mx-auto">
-            The same class of segmentation model the paid clouds run — shipped as a ~30 MB file that executes on your own machine. Drop a folder, get a ZIP of full-resolution cutouts. No credits, no upload, no sign-up, no December shutdown to migrate away from.
+            The same class of segmentation model the paid clouds run — shipped as a ~42 MB file that executes on your own machine. Drop a folder, get a ZIP of full-resolution cutouts. No credits, no upload, no sign-up, no December shutdown to migrate away from.
           </p>
         </div>
         <BackgroundRemoverTool config={{ mode: "batch", defaultBg: "transparent", showBatchStats: true, folderButton: true, label: "AI Background Removal — Bulk" }} />
@@ -113,7 +113,7 @@ export default function BulkBackgroundRemoverAI() {
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-success-bg"><td className="px-3 py-2 border-b font-semibold text-ink">BatchBG (this page)</td><td className="px-3 py-2 border-b">Unlimited images, full input resolution, transparent or solid output, no account; model downloads once (~30 MB), then works offline</td><td className="px-3 py-2 border-b">Folder drop → one ZIP; practical ceiling is your RAM, not a quota</td></tr>
+              <tr className="bg-success-bg"><td className="px-3 py-2 border-b font-semibold text-ink">BatchBG (this page)</td><td className="px-3 py-2 border-b">Unlimited images, full input resolution, transparent or solid output, no account; model downloads once (~42 MB), then works offline</td><td className="px-3 py-2 border-b">Folder drop → one ZIP; practical ceiling is your RAM, not a quota</td></tr>
               <tr><td className="px-3 py-2 border-b font-semibold text-ink">remove.bg</td><td className="px-3 py-2 border-b">Account-free downloads capped at ~0.25 MP (≈625×400); full size costs credits; free use is personal-only. Standalone site closes 1 Dec 2026</td><td className="px-3 py-2 border-b">Desktop app/API metered at 1 credit per image after the shutdown, under Canva/Leonardo ownership</td></tr>
               <tr><td className="px-3 py-2 border-b font-semibold text-ink">Canva</td><td className="px-3 py-2 border-b">Background Remover is a Pro feature (~$12.99/mo); free accounts get a taste, not a workflow</td><td className="px-3 py-2 border-b">Bulk edits ride the subscription; per-seat pricing for teams</td></tr>
               <tr><td className="px-3 py-2 border-b font-semibold text-ink">Photoroom</td><td className="px-3 py-2 border-b">Free = 25 exports/week, 100/month, up to 2K resolution, licence explicitly non-commercial (own help center)</td><td className="px-3 py-2 border-b">Batch mode sits behind paid plans; exports pause at the cap mid-month</td></tr>
@@ -141,7 +141,7 @@ export default function BulkBackgroundRemoverAI() {
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-10">The honest limits of doing the inference on your laptop</h2>
         <p className="text-sub leading-relaxed mb-4">
-          No AI marketing is served here — what you trade away with an on-device model: raw edge quality on the hardest 5% of images (server-side vendors can run bigger ensembles than a 30 MB browser file); zero generative features — no AI scene backgrounds, no &ldquo;put the bottle on a marble counter&rdquo;, because that is diffusion, not segmentation, and it cannot ship to a tab; speed is bound by your hardware, so a 1,000-image folder on a five-year-old laptop is an evening, not a minute; and Chrome on phones can run out of memory on very large JPEGs — batch 50 at a time on mobile. For most catalog work the trade is obviously worth it; if your failure rate is genuinely high, our watermark-free comparison of <a href="/remove-bg-alternative-free-no-watermark/" className="text-accent underline">remove-bg alternatives</a> covers which server-side fallbacks stay honest about it.
+          No AI marketing is served here — what you trade away with an on-device model: raw edge quality on the hardest 5% of images (server-side vendors can run bigger ensembles than a 42 MB browser file); zero generative features — no AI scene backgrounds, no &ldquo;put the bottle on a marble counter&rdquo;, because that is diffusion, not segmentation, and it cannot ship to a tab; speed is bound by your hardware, so a 1,000-image folder on a five-year-old laptop is an evening, not a minute; and Chrome on phones can run out of memory on very large JPEGs — batch 50 at a time on mobile. For most catalog work the trade is obviously worth it; if your failure rate is genuinely high, our watermark-free comparison of <a href="/remove-bg-alternative/" className="text-accent underline">remove-bg alternatives</a> covers which server-side fallbacks stay honest about it.
         </p>
 
         <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-10">Frequently Asked Questions</h2>
@@ -155,7 +155,7 @@ export default function BulkBackgroundRemoverAI() {
         </div>
 
         <p className="text-sub text-sm leading-relaxed mt-10 border-t pt-6">
-          Deciding between architectures? The 2026 roundups of the <a href="/blog/best-bulk-background-remover-2026/" className="text-accent underline">best bulk background removers</a> and <a href="/blog/remove-bg-alternatives-free-2026/" className="text-accent underline">free remove.bg alternatives</a> test the same folder-drop task on every major engine.
+          Deciding between architectures? The 2026 roundups of the <a href="/blog/best-bulk-background-remover-2026/" className="text-accent underline">best bulk background removers</a> and <a href="/blog/remove-bg-shutting-down-migration/" className="text-accent underline">free remove.bg alternatives</a> test the same folder-drop task on every major engine.
         </p>
       </article>
     </>

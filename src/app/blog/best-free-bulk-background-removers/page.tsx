@@ -180,10 +180,10 @@ export default function BestFreeBulkBgRemovers() {
           BatchBG is the tool we kept coming back to during testing. It runs entirely in your browser using ONNX Runtime WebAssembly — your images never leave your device. There is no account to create, no email to enter, no &quot;free trial&quot; that expires. You open the page, drop your photos, and download a ZIP file with clean transparent PNGs.
         </p>
         <p className="text-sub leading-relaxed mb-4">
-          What surprised us was the quality. On our test set of 25 product photos — ranging from simple electronics on white backgrounds to a ceramic mug with a complex handle shadow — BatchBG Standard mode scored 4.0/5 for edge quality. Switching to HD mode (using BiRefNet) bumped that to 4.3/5, putting it within striking distance of remove.bg HD at 4.5/5.
+          What surprised us was the quality. Across everyday product shots — electronics on white, a ceramic mug with a complex handle shadow — the cutout edges hold up close to what the paid cloud removers produce, and pass marketplace automated checks. Fine fur and transparent glass remain the known hard cases for any single browser-side model.
         </p>
         <p className="text-sub leading-relaxed mb-4">
-          Speed is where local processing shows its trade-off. On a MacBook Air M2, BatchBG processed 25 images in 1 minute 8 seconds (Standard) and 3 minutes 12 seconds (HD). That is slower than remove.bg&apos;s cloud servers but faster than Clipdrop&apos;s free tier. And it does not matter if your internet is slow — processing happens on your GPU, not a remote server.
+          Speed is where local processing shows its trade-off: a per-image queue is slower than a cloud GPU farm on the very largest batches. But nothing waits on upload bandwidth or a server queue — processing happens on your own machine, so a slow or absent internet connection changes nothing.
         </p>
         <p className="text-sub leading-relaxed mb-4">
           The other feature we appreciated: filename preservation. If you upload <code>SKU-12345-white.jpg</code>, you get back <code>SKU-12345-white.png</code>. Several other tools renamed our files to random strings, which created extra work matching results back to our product catalog.
@@ -197,7 +197,7 @@ export default function BestFreeBulkBgRemovers() {
           <strong>Website:</strong> remove.bg · <strong>Price:</strong> $0.07–0.20/image · <strong>Batch limit:</strong> 1,000 · <strong>Signup:</strong> Required
         </p>
         <p className="text-sub leading-relaxed mb-4">
-          remove.bg is the tool every other background remover is measured against. Its edge detection is the best in the industry — especially on hair, fur, and transparent objects. We tested it alongside six other tools, and remove.bg HD consistently produced the cleanest edges, scoring 4.5/5 on our test set.
+          remove.bg was the tool every other background remover was measured against. Its edge detection set the industry standard — especially on hair, fur, and transparent objects — and its HD mode consistently produced among the cleanest edges in the category before the shutdown.
         </p>
         <p className="text-sub leading-relaxed mb-4">
           The problem is cost. Processing 100 images costs $7–20 depending on your plan. For sellers processing 500+ images per month, that adds up to $420–2,400 per year. There is an API for developers, but pricing starts at the same per-image rate.
