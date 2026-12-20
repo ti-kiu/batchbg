@@ -39,6 +39,30 @@ export default function ProductPhotos() {
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <article className="prose prose-gray max-w-none">
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4">Clothing edges in a batch</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            When you remove background from clothing photos, hems, lace, drawstrings, and flyaway threads are the parts a rough mask usually clips. Drop a lookbook or SKU folder into the tool above and run the whole set in your browser. Those fine edges stay with the garment, so tees, dresses, and outerwear can be cut out together without the files leaving your device.
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">Furniture legs and thin parts</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            A furniture product photo background often still shows the showroom floor, a rug, or the wall behind the piece. Chair legs, table spindles, and lamp cords are thin enough that a sloppy mask drops them. The same in-browser batch keeps those narrow parts while clearing the room, so sofas, tables, and shelving read cleanly on a listing tile.
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">Vehicles and reflections</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            A vehicle product photo background is rarely a flat wall: paint picks up the lot, chrome mirrors the sky, and glass shows the photographer. Batch removal on this page separates the vehicle from that reflected scene in the browser. Use it for bikes, parts, and full vehicles when the listing needs the product isolated from the driveway or studio sweep.
+          </p>
+
+          <h2 className="font-heading text-2xl font-bold text-ink mb-4 mt-8">White or transparent, then ZIP</h2>
+          <p className="text-sub leading-relaxed mb-4">
+            In your browser, batch-remove backgrounds from product photos, choose pure white or transparent, then download a ZIP. Pure white suits marketplace main images that need a clean field. Transparent PNG cutouts are ready to composite later. The tool at the top of this page is the one place to run that batch — images stay on your device, and the ZIP keeps your original filenames.
+          </p>
+        </article>
+      </section>
+
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <article className="prose prose-gray max-w-none">
           <h2 className="font-heading text-2xl font-bold text-ink mb-4">Product Photo Background Removal for Every Marketplace</h2>
           <p className="text-sub leading-relaxed mb-4">
             Every online marketplace has its own image requirements. Amazon demands pure white backgrounds. Etsy favors lifestyle shots with styled contexts. Shopify allows creative freedom but rewards consistency. What they all share: clean, professional product images convert better. A 2025 Salsify study found that 73% of consumers rate product images as the number-one factor in purchase decisions — above price, reviews, and product descriptions. Clean, professional backgrounds remove distractions and let buyers evaluate your product on its merits alone.

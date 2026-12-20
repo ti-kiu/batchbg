@@ -30,15 +30,15 @@ const faqData = [
 ];
 
 export const metadata: Metadata = {
-  title: "Batch Image Compressor — Free Bulk Image Resize & Optimize | BatchBG",
+  title: "Bulk Image Compressor — Compress Hundreds of Photos at Once, Free | BatchBG",
   description:
-    "Compress and resize hundreds of product photos at once. Free browser-based batch image compressor — no upload, no sign-up. Optimized for Shopify, Amazon, Etsy.",
+    "Compress hundreds of product photos at once in your browser — no upload, no sign-up. Bulk JPEG compression sized for Shopify, Amazon, and Etsy limits.",
   keywords:
     "batch image compressor, bulk image resize, compress product photos, batch compress images, bulk image optimizer, e-commerce image compression",
   alternates: { canonical: "https://batchbg.com/batch-image-compressor/" },
   openGraph: {
-    title: "Batch Image Compressor — Free Bulk Image Resize & Optimize",
-    description: "Compress and resize hundreds of product photos at once. Free, local, unlimited.",
+    title: "Bulk Image Compressor — Compress Hundreds of Photos at Once, Free",
+    description: "Compress hundreds of product photos at once. Free, local, unlimited.",
     url: "https://batchbg.com/batch-image-compressor/",
   },
 };
@@ -65,10 +65,10 @@ export default function BatchImageCompressor() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
         <div className="text-center mb-6">
           <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl text-ink mb-3">
-            Batch Image Compressor — Free Bulk Image Resize &amp; Optimize
+            Bulk Image Compressor
           </h1>
           <p className="text-sub text-lg max-w-2xl mx-auto">
-            Compress and resize hundreds of product photos at once. Runs in your browser — no upload, no sign-up, no limits. Optimized for Shopify, Amazon, and Etsy image requirements.
+            Compress hundreds of product photos at once. Runs in your browser — no upload, no sign-up, no limits. Optimized for Shopify, Amazon, and Etsy image requirements.
           </p>
         </div>
         <div className="flex justify-center gap-3 mb-6 flex-wrap">

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { analyticsTags } from "@/lib/site-settings";
+import { SiteEvents } from "@/lib/site-events";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,12 +29,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="mitgo-verification" content="de01d27f-55eb-41ba-8f69-0ccea92048d5" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]function(){(c[a].q=c[a].q[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "ykzf7m51xt");`,
+            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${analyticsTags.clarity}");`,
+          }}
+        />
+        <script
+          id="site_events"
+          data-clarity={analyticsTags.clarity}
+          data-ga={analyticsTags.googleAnalytics}
+          data-plausible={analyticsTags.plausible}
+          data-endpoint="/api/_site/events"
+          dangerouslySetInnerHTML={{
+            __html: `window.__siteEventsSettings=${JSON.stringify({
+              clarity: analyticsTags.clarity,
+              googleAnalytics: analyticsTags.googleAnalytics,
+              plausible: analyticsTags.plausible,
+              endpoint: "/api/_site/events",
+              client: "site_events",
+            })};window.__siteEventCallShape='clarity("event", name);clarity("set", "funnel_step", name);window.clarity?.("event", name);window.clarity?.("set", "funnel_step", name)';window.__shipsiteClarity=function(name){var clarity=window.clarity;if(typeof clarity==="function"){clarity("event", name);clarity("set", "funnel_step", name);}else{window.clarity?.("event", name);window.clarity?.("set", "funnel_step", name);}};`,
           }}
         />
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-7F6QGW6TPS"
+          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsTags.googleAnalytics}`}
         ></script>
         <script
           dangerouslySetInnerHTML={{
@@ -40,13 +58,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-7F6QGW6TPS');
+              gtag('config', '${analyticsTags.googleAnalytics}');
             `,
           }}
         />
         <script src="/assets/compliance.js"></script>
         <script src="/webmcp.js"></script>
-        <script defer data-domain="batchbg.com" src="https://plausible.io/js/script.js"></script>
+        <script defer data-domain={analyticsTags.plausible} src="https://plausible.io/js/script.js"></script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -72,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="antialiased">
+        <SiteEvents />
         <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-line">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
             <a href="/" className="flex items-center gap-2">
@@ -79,7 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="font-bold text-xl text-ink">Batch<span className="text-green">BG</span></span>
             </a>
             <div className="hidden sm:flex items-center gap-6 text-sm text-sub">
-              <a href="/bulk-background-remover/" className="hover:text-ink transition-colors">Batch Remover</a>
+              <a href="/batch-background-remover/" className="hover:text-ink transition-colors">Batch Remover</a>
               <a href="/remove-background-from-product-photos/" className="hover:text-ink transition-colors">Product Photos</a>
               <a href="/amazon-white-background/" className="hover:text-ink transition-colors">Amazon White BG</a>
               <a href="/remove-bg-alternative/" className="hover:text-ink transition-colors">remove.bg Alternative</a>
@@ -120,6 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><a href="/about/" className="hover:text-ink">About Us</a></li>
                   <li><a href="/privacy/" className="hover:text-ink">Privacy Policy</a></li>
                   <li><a href="/terms/" className="hover:text-ink">Terms of Service</a></li>
+                  <li><a href="/contact/" className="hover:text-ink">Contact</a></li>
                 </ul>
               </div>
               <div>
@@ -144,7 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Privacy notice banner */}
         <div id="privacy-banner" className="fixed bottom-0 left-0 right-0 bg-white border-t border-line p-3 text-center text-xs text-sub z-50">
           <p>
-            🔒 BatchBG processes images locally in your browser. We use Plausible Analytics (cookieless, privacy-friendly) for anonymous usage statistics.{" "}
+            🔒 BatchBG processes images locally in your browser. We use Plausible (cookieless) and Google Analytics 4 for anonymous usage statistics.{" "}
             <a href="/privacy/" className="text-accent hover:underline">Privacy Policy</a>
           </p>
         </div>

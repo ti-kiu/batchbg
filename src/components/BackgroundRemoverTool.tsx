@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import JSZip from "jszip";
+import { recordSiteEvent } from "@/lib/site-events";
 
 export interface ProcessedImage {
   id: string;
@@ -634,6 +635,41 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const folderInputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    const paint = (el: Element, background: string) => {
+      if (!(el instanceof HTMLElement)) return;
+      el.style.setProperty("background-color", background, "important");
+      el.style.setProperty("background-image", `linear-gradient(${background}, ${background})`, "important");
+      el.style.setProperty("box-shadow", `inset 0 0 0 999px ${background}`, "important");
+      el.style.setProperty("color", "#ffffff", "important");
+      el.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
+      el.style.setProperty("-webkit-appearance", "none", "important");
+      el.style.setProperty("appearance", "none", "important");
+      el.style.setProperty("opacity", "1", "important");
+    };
+    const apply = () => {
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.querySelectorAll("button.select-images-btn").forEach((el) => {
+        paint(el, "#0c7a54");
+        if (dark && el instanceof HTMLElement) {
+          el.style.setProperty("color-scheme", "dark", "important");
+          el.style.setProperty("border", "none", "important");
+        }
+      });
+      document.querySelectorAll("th.compare-col").forEach((el) => paint(el, "#0B5CC0"));
+      document.querySelectorAll("tr.compare-head").forEach((el) => {
+        if (!(el instanceof HTMLElement)) return;
+        el.style.setProperty("background-color", "#0B5CC0", "important");
+        el.style.setProperty("background-image", "linear-gradient(#0B5CC0, #0B5CC0)", "important");
+        el.style.setProperty("color", "#ffffff", "important");
+      });
+    };
+    apply();
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
   const completed = images.filter((i) => i.status === "done").length;
   const failed = images.filter((i) => i.status === "error").length;
   const processing = images.filter((i) => i.status === "processing").length;
@@ -693,12 +729,26 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
 
   const processQueue = useCallback(async () => {
     if (isProcessing) return;
+    recordSiteEvent("task_start", { path: window.location.pathname });
     setIsProcessing(true);
     setModelLoading(true);
     setModelProgress(0);
-    try { await loadModel((mb) => setModelProgress(mb)); setModelLoading(false); } catch (e) { setModelError(true); setIsProcessing(false); setModelLoading(false); return; }
+    try {
+      await loadModel((mb) => setModelProgress(mb));
+      setModelLoading(false);
+    } catch (e) {
+      setModelError(true);
+      setIsProcessing(false);
+      setModelLoading(false);
+      const message = e instanceof Error ? e.message : "";
+      recordSiteEvent("task_error", {
+        reason: /timed out|timeout/i.test(message) ? "timeout" : "provider_error",
+      });
+      return;
+    }
 
     const pending = images.filter((i) => i.status === "queued" || i.status === "error");
+    const outcome = { done: 0, reason: "" };
     // Cap at 2 concurrent workers: each holds several full-canvas buffers, and
     // 4+ workers spike memory enough to crash the tab on large batches.
     const concurrency = Math.min(Math.max(1, navigator.hardwareConcurrency - 1), 2);
@@ -736,8 +786,13 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
               }
 
               const previewMode = isShowcase ? "white" : modes[0];
+              outcome.done += 1;
               setImages((prev) => prev.map((img) => (img.id === item.id ? { ...img, status: "done" as const, progress: 100, resultUrls: urls, previewMode, auditResult } : img)));
             } catch (e) {
+              if (!outcome.reason) {
+                const message = e instanceof Error ? e.message : "";
+                outcome.reason = /timed out|timeout/i.test(message) ? "timeout" : "provider_error";
+              }
               setImages((prev) => prev.map((img) => (img.id === item.id ? { ...img, status: "error" as const, error: e instanceof Error ? e.message : "Failed" } : img)));
             }
           }
@@ -745,6 +800,11 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
       );
     }
     await Promise.all(workers);
+    if (outcome.done > 0) {
+      recordSiteEvent("task_complete");
+    } else {
+      recordSiteEvent("task_error", { reason: outcome.reason || "provider_error" });
+    }
     setIsProcessing(false);
   }, [images, isProcessing, selectedModes, customColor, isShowcase, isAudit, cfg.lockedSpec]);
 
@@ -769,6 +829,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
     const a = document.createElement("a");
     a.href = URL.createObjectURL(content);
     a.download = isShowcase ? "batchbg_studio_variants.zip" : modeCount > 1 ? "batchbg_all_variants.zip" : "batchbg_results.zip";
+    recordSiteEvent("export", { format: "zip" });
     a.click();
   }, [images, modeCount, isShowcase]);
 
@@ -779,6 +840,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
     a.href = url;
     const baseName = img.file.name.replace(/\.[^.]+$/, "");
     a.download = isShowcase ? `${baseName}-${img.previewMode}.png` : `${baseName}_${img.previewMode}.png`;
+    recordSiteEvent("export", { format: "png" });
     a.click();
   }, [isShowcase]);
 
@@ -813,8 +875,8 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
           <p className="font-semibold text-lg mb-1">Drop images{showFolderInDropZone ? " or a folder" : ""} here</p>
           <p className="text-sub text-sm mb-2">JPG · PNG · WebP · No upload · Processing on your device</p>
           <p className="text-xs text-sub mb-5">or click to select</p>
-          <div className="flex justify-center gap-3">
-            <button className="bg-green text-white px-5 py-2.5 rounded-lg font-semibold hover:opacity-90 transition-opacity text-sm" onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>Select Images</button>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button type="button" className="select-images-btn flex-shrink-0 whitespace-nowrap min-w-max bg-[#0c7a54] text-[#ffffff] dark:bg-[#0c7a54] dark:text-[#ffffff] px-5 py-2.5 rounded-lg font-semibold text-sm" style={{ backgroundColor: "#0c7a54", backgroundImage: "linear-gradient(#0c7a54, #0c7a54)", boxShadow: "inset 0 0 0 999px #0c7a54", color: "#ffffff", WebkitTextFillColor: "#ffffff", appearance: "none", WebkitAppearance: "none", opacity: 1 }} onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}>Select Images</button>
             {showFolderInDropZone && (
               <button className="bg-white text-ink border border-line px-5 py-2.5 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-sm" onClick={(e) => { e.stopPropagation(); folderInputRef.current?.click(); }}>Select Folder</button>
             )}

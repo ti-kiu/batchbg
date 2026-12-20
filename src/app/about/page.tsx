@@ -38,10 +38,10 @@ export default function About() {
       <section className="mb-8">
         <h2 className="font-heading font-semibold text-xl text-ink mb-3">Contact</h2>
         <p className="text-sub leading-relaxed mb-4">
-          Email: <a href="mailto:support@batchbg.com" className="text-accent hover:underline">support@batchbg.com</a>
+          <a href="/contact/" className="text-accent hover:underline">Contact BatchBG</a>
         </p>
         <p className="text-sub leading-relaxed">
-          We respond to all emails within 24 hours.
+          We reply to every email within 1–2 business days.
         </p>
       </section>
     </main>

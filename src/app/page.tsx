@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import BackgroundRemoverTool from "@/components/BackgroundRemoverTool";
 import CompareSlider from "@/components/CompareSlider";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import { REMOVE_BG_PAGE_UPDATED } from "@/lib/removeBgMigrationDate";
 
 export const metadata: Metadata = {
   title: "Free Bulk Background Remover — No Signup | BatchBG",
@@ -114,7 +113,7 @@ export default function Home() {
             unlimited, no signup. A free bulk background remover that handles
             hundreds of images in one queue — 100% in your browser.
           </p>
-          <p className="text-xs text-sub mt-2">Last updated: December 2026 · By BatchBG Team</p>
+          <p className="text-xs text-sub mt-2">Last updated: November 2026 · By BatchBG Team</p>
 
           <div className="mt-8">
             <BackgroundRemoverTool />
@@ -386,20 +385,20 @@ export default function Home() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="border-b-2 border-line">
+                <tr className="compare-head border-b-2 border-line bg-[#0B5CC0] text-[#ffffff]" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   <th className="text-left py-3 px-4 font-semibold text-heading">
                     Feature
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-green">
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     BatchBG
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-body">
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     remove.bg
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-body">
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     Canva BG Remover
                   </th>
-                  <th className="text-center py-3 px-4 font-semibold text-body">
+                  <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                     Manual (Photoshop)
                   </th>
                 </tr>
@@ -500,17 +499,17 @@ export default function Home() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b-2 border-line">
+              <tr className="compare-head border-b-2 border-line bg-[#0B5CC0] text-[#ffffff]" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                 <th className="text-left py-3 px-4 font-semibold text-heading">
                   Metric
                 </th>
-                <th className="text-center py-3 px-4 font-semibold text-green">
+                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   BatchBG (u2netp)
                 </th>
-                <th className="text-center py-3 px-4 font-semibold text-body">
+                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   remove.bg
                 </th>
-                <th className="text-center py-3 px-4 font-semibold text-body">
+                <th className="compare-col bg-[#0B5CC0] text-[#ffffff] dark:bg-[#0B5CC0] dark:text-[#ffffff] text-center py-3 px-4 font-semibold" style={{ backgroundColor: "#0B5CC0", backgroundImage: "linear-gradient(#0B5CC0, #0B5CC0)", color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
                   Canva BG Remover
                 </th>
               </tr>
@@ -623,7 +622,7 @@ export default function Home() {
               remove.bg Alternative
             </h3>
             <p className="text-body text-sm mb-3">
-              remove.bg shut down on Dec 1, 2026. The standalone site has closed and background removal is now consolidated into Canva Pro, with API users directed to Leonardo.ai — existing API integrations still need a code change. BatchBG is the free, unlimited
+              remove.bg shut down on December 1, 2026. The standalone site now redirects to Canva and background removal is consolidated into Canva Pro, with API users directed to Leonardo.ai — so existing API integrations still need a code change. BatchBG is the free, unlimited
               replacement that runs entirely in your browser — no credits, no
               API keys, no vendor lock-in.
             </p>
@@ -721,9 +720,9 @@ export default function Home() {
             <p className="text-sm text-sub">We tested 8 popular tools on 50 product photos. Real speed benchmarks, quality comparisons, and pricing breakdowns.</p>
           </a>
           <a href="/blog/remove-bg-shutting-down-migration/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
-            <p className="text-sm text-sub mb-2">Updated {REMOVE_BG_PAGE_UPDATED} · 6 min read</p>
-            <h3 className="font-heading font-semibold text-lg text-ink mb-2">remove.bg Shutting Down: Your Complete Migration Guide</h3>
-            <p className="text-sm text-sub">remove.bg closed December 1, 2026. How to migrate your workflow to free alternatives with zero downtime.</p>
+            <p className="text-sm text-sub mb-2">Updated December 9, 2026 · 6 min read</p>
+            <h3 className="font-heading font-semibold text-lg text-ink mb-2">remove.bg Shut Down: Your Complete Migration Guide</h3>
+            <p className="text-sm text-sub">remove.bg shut down December 1, 2026. How to migrate your workflow to free alternatives with zero downtime.</p>
           </a>
           <a href="/blog/amazon-image-rejected/" className="block bg-white rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
             <p className="text-sm text-sub mb-2">October 9, 2026 · 7 min read</p>
@@ -796,6 +795,35 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      <style>{`
+        @media (prefers-color-scheme: dark) {
+          html body div.flex.justify-center > button.select-images-btn {
+            -webkit-appearance: none !important;
+            appearance: none !important;
+            background-color: #0c7a54 !important;
+            background-image: linear-gradient(#0c7a54, #0c7a54) !important;
+            box-shadow: inset 0 0 0 999px #0c7a54 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            color-scheme: dark !important;
+            opacity: 1 !important;
+            border: none !important;
+          }
+          html body table thead tr.compare-head {
+            background-color: #0B5CC0 !important;
+            background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
+            color: #ffffff !important;
+          }
+          html body table thead tr.compare-head > th.compare-col {
+            background-color: #0B5CC0 !important;
+            background-image: linear-gradient(#0B5CC0, #0B5CC0) !important;
+            box-shadow: inset 0 0 0 999px #0B5CC0 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+          }
+        }
+      `}</style>
     </>
   );
 }

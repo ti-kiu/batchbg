@@ -68,7 +68,7 @@ export default function BestBulkBgRemover2026() {
                 name: "What happened to remove.bg?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Canva acquired remove.bg in 2021 and is shutting down the standalone service on December 1, 2026. Background removal continues inside Canva Pro ($14.99/month) without batch processing or API access.",
+                  text: "Canva acquired remove.bg in 2021 and shut down the standalone service on December 1, 2026. Background removal continues inside Canva Pro ($14.99/month) without batch processing or API access.",
                 },
               },
               {
@@ -137,7 +137,7 @@ export default function BestBulkBgRemover2026() {
             <tbody>
               {[
                 ["BatchBG", "Unlimited", "Yes — fully free", "Local (browser)"],
-                ["remove.bg", "1,000", "$0.07–0.20/image", "Server (shutting down)"],
+                ["remove.bg", "1,000", "$0.07–0.20/image", "Server (shut down Dec 2026)"],
                 ["BatchRemover", "1 free / 60 paid", "$0.04/image for batch", "Server"],
                 ["Backgroundless.io", "40", "$49 one-time", "Local (browser)"],
                 ["BgEraser", "20", "Free with limits", "Server"],
@@ -204,8 +204,8 @@ export default function BestBulkBgRemover2026() {
             <p className="text-sub text-sm leading-relaxed">6 of 8 tools upload your images to remote servers. For <a href="/amazon-white-background/" className="text-accent hover:underline">product photos containing unreleased designs</a>, proprietary packaging, and pricing information, this is a privacy concern. BatchBG and batchtool.com process everything locally in the browser. Backgroundless.io also processes locally but charges a one-time fee.</p>
           </div>
           <div className="bg-card rounded-xl border border-line p-5">
-            <h3 className="font-heading font-semibold text-ink mb-2">remove.bg is <a href="/blog/remove-bg-shutting-down-migration/" className="text-accent hover:underline">shutting down December 1, 2026</a></h3>
-            <p className="text-sub text-sm leading-relaxed">The market leader — with 240M+ monthly search visits — is closing its standalone service. Its 10M monthly processed images need somewhere to go. This is a once-in-a-decade market disruption that will reshape the background removal landscape.</p>
+            <h3 className="font-heading font-semibold text-ink mb-2">remove.bg <a href="/blog/remove-bg-shutting-down-migration/" className="text-accent hover:underline">shut down December 1, 2026</a></h3>
+            <p className="text-sub text-sm leading-relaxed">The market leader — with 240M+ monthly search visits — closed its standalone service. Its 10M monthly processed images need somewhere to go. This is a once-in-a-decade market disruption that reshaped the background removal landscape.</p>
           </div>
           <div className="bg-card rounded-xl border border-line p-5">
             <h3 className="font-heading font-semibold text-ink mb-2">Filename preservation matters more than you think</h3>
@@ -289,7 +289,7 @@ export default function BestBulkBgRemover2026() {
           <a href="/bulk-background-remover/" className="text-accent hover:underline">BatchBG adds ZIP download with filename preservation</a>, two AI model quality tiers (Standard and HD), background color selection (transparent, white, custom), and a planned API for developers. batchtool.com offers similar local processing but lacks ZIP download and filename preservation — features that matter when you are matching results back to your inventory system.
         </p>
         <p className="text-sub leading-relaxed mb-4">
-          If you need the absolute best edge quality and are willing to pay per image, remove.bg HD is still the gold standard — but only until December 1, 2026. After that, BatchBG HD (BiRefNet) is the <a href="/remove-bg-alternative/" className="text-accent hover:underline">closest free alternative</a>.
+          If you need the absolute best edge quality and are willing to pay per image, remove.bg HD was the gold standard — it shut down on December 1, 2026, so BatchBG HD (BiRefNet) is now the <a href="/remove-bg-alternative/" className="text-accent hover:underline">closest free alternative</a>.
         </p>
 
         <div className="bg-success-bg rounded-xl p-6 not-prose mb-8">
@@ -305,7 +305,7 @@ export default function BestBulkBgRemover2026() {
           {[
             { q: "Which free background remover is actually free?", a: "Only BatchBG and batchtool.com offer truly unlimited batch processing at zero cost. Most tools that claim 'free' impose batch limits (BgEraser: 20 images, Backgroundless.io: 40, Fotor: 50) or charge per image after a small free tier." },
             { q: "Is local processing better than cloud processing?", a: "For privacy and cost, yes. Local processing means your images never leave your device — important for product photos with unreleased designs or pricing. It also means no per-image server costs, which is why BatchBG can be free. Cloud tools may be faster on low-end devices since they use server-grade GPUs." },
-            { q: "What happened to remove.bg?", a: "Canva acquired remove.bg in 2021 and is shutting down the standalone service on December 1, 2026. Background removal continues inside Canva Pro ($14.99/month) without batch processing or API access." },
+            { q: "What happened to remove.bg?", a: "Canva acquired remove.bg in 2021 and shut down the standalone service on December 1, 2026. Background removal continues inside Canva Pro ($14.99/month) without batch processing or API access." },
             { q: "Can I process RAW camera files?", a: "No. All tested tools accept JPG, PNG, and WebP. Convert RAW files to PNG or JPG in your camera's software or Lightroom before uploading to any batch tool." },
             { q: "Which tool has the best edge quality?", a: "In our tests, remove.bg HD scored highest (4.5/5) followed by BatchBG HD with BiRefNet (4.3/5). For standard mode, tools scored within 0.3 points of each other — the quality gap is smaller than marketing suggests." },
             { q: "Do I need a powerful computer for local processing?", a: "Any modern laptop (2018+) with 8 GB RAM handles batch processing well. The AI model runs in your browser using WebGL/WebGPU. Processing speed depends on your GPU — an M-series Mac or recent Windows laptop processes 50 images in 2–3 minutes." },
@@ -321,7 +321,7 @@ export default function BestBulkBgRemover2026() {
       </div>
 
       <p className="text-sub mt-6">
-        <strong>Related:</strong> Skip the credits entirely with our <a href="/bulk-background-remover/" className="text-accent hover:underline">free bulk background remover</a> — unlimited images, no signup. If you're evaluating alternatives because remove.bg is shutting down, read our <a href="/blog/remove-bg-shutting-down-migration/" className="text-accent hover:underline">complete migration guide</a>.
+        <strong>Related:</strong> Skip the credits entirely with our <a href="/bulk-background-remover/" className="text-accent hover:underline">free bulk background remover</a> — unlimited images, no signup. If you're evaluating alternatives after remove.bg's shutdown, read our <a href="/blog/remove-bg-shutting-down-migration/" className="text-accent hover:underline">complete migration guide</a>.
       </p>
     </article>
     </>
