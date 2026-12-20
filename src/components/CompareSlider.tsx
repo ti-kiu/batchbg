@@ -94,8 +94,6 @@ export default function CompareSlider({
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: checkerboard,
-          backgroundRepeat: 'repeat',
           clipPath: `inset(0 ${100 - position}% 0 0)`,
         }}
       >

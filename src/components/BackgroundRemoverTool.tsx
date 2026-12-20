@@ -72,17 +72,109 @@ let session: any = null;
 let ort: any = null;
 const maskStore = new Map<string, ImageData>();
 
-async function loadModel() {
+async function loadModel(onProgress?: (mb: number) => void) {
   if (session) return session;
   ort = await import("onnxruntime-web");
   ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/";
   const canMultiThread = typeof SharedArrayBuffer !== "undefined";
   ort.env.wasm.numThreads = canMultiThread ? Math.min(navigator.hardwareConcurrency - 1, 4) : 1;
-  const SESSION_TIMEOUT = 120000;
-  session = await Promise.race([
-    ort.InferenceSession.create("/models/u2netp.onnx", { executionProviders: ["wasm"] }),
-    new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Model load timed out")), SESSION_TIMEOUT)),
-  ]);
+  const SESSION_TIMEOUT = 300000;
+  // Hedged racing (not naive 3-way race): naive racing made CN loads SLOWER
+  // because 3 simultaneous 42MB downloads contend for the same last-mile
+  // bandwidth and Promise.any waits for one FULL finish. Instead:
+  //   t=0    start own 4-part hosting (fastest when CF edge is reachable)
+  //   t=+4s  hedge: start hf-mirror single stream (CN-optimized)
+  //   t=+8s  hedge: start gh-raw single stream
+  // First to finish wins; hedges only add ~1 extra stream each stage, so we
+  // never do worse than the single best source alone.
+  const MODEL_URL = "/models/silueta/assembled";
+  const SOURCES = [
+    "https://hf-mirror.com/jellybox/silueta/resolve/main/silueta_320.onnx",
+    "https://raw.githubusercontent.com/ti-kiu/onnx-models-cdn/main/silueta/silueta_320.onnx",
+  ];
+  let buf: ArrayBuffer;
+  const cached = typeof caches !== "undefined" ? await caches.open("batchbg-models-v2") : null;
+  const hit = cached ? await cached.match(MODEL_URL) : null;
+  if (hit) {
+    buf = await hit.arrayBuffer();
+    onProgress?.(Math.round(buf.byteLength / 1048576));
+  } else {
+    buf = await new Promise<ArrayBuffer>((resolve, reject) => {
+      const controllers: AbortController[] = [];
+      let settled = false;
+      const races: Promise<ArrayBuffer>[] = [];
+
+      const streamBody = async (label: string, resp: Response, i: number) => {
+        if (!resp.ok || !resp.body) throw new Error(`${label}: HTTP ${resp.status}`);
+        const total = Number(resp.headers.get("Content-Length") || 0);
+        const reader = resp.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let got = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          const now = got + value.length;
+          if (now > got && i >= 0) onProgress?.(Math.round(now / 1048576));
+          got = now;
+        }
+        return new Blob(chunks as BlobPart[]).arrayBuffer();
+      };
+
+      // Own 4-part hosting starts IMMEDIATELY (t=0): fastest when CF edge is
+      // reachable, and gives live progress via part sizes.
+      const cParts = new AbortController();
+      controllers.push(cParts);
+      races.push(
+        (async () => {
+          const parts: Uint8Array[] = [];
+          let got = 0;
+          await Promise.all(
+            Array.from({ length: 4 }, async (_, i) => {
+              const resp = await fetch(`/models/silueta/part${String(i).padStart(2, "0")}`, { signal: cParts.signal });
+              if (!resp.ok) throw new Error("part " + i + ": " + resp.status);
+              const chunk = new Uint8Array(await resp.arrayBuffer());
+              parts[i] = chunk;
+              got += chunk.length;
+              onProgress?.(Math.round(got / 1048576));
+            }),
+          );
+          return new Blob(parts as BlobPart[]).arrayBuffer();
+        })().catch((e) => { throw new Error("parts failed: " + e.message); }),
+      );
+
+      // Mirrors start as DELAYED HEDGES (t=+4s, t=+8s), not simultaneous —
+      // simultaneous 3-way racing in CN slowed every stream (shared last-mile
+      // bandwidth) and could take LONGER than the best single source.
+      SOURCES.forEach((url, idx) => {
+        const c = new AbortController();
+        controllers.push(c);
+        races.push(
+          (async () => {
+            await new Promise((r) => setTimeout(r, 4000 * (idx + 1)));
+            if (settled) throw new Error("already settled");
+            const resp = await fetch(url, { signal: c.signal });
+            return await streamBody(url, resp, -1);
+          })().catch((e) => { throw new Error(`mirror failed: ${url}`); }),
+        );
+      });
+
+      Promise.any(races)
+        .then((winner) => {
+          if (settled) return;
+          settled = true;
+          controllers.forEach((c) => c.abort());
+          resolve(winner);
+        })
+        .catch(() => {
+          if (settled) return;
+          settled = true;
+          reject(new Error("All model sources failed"));
+        });
+    });
+    if (cached) void cached.put(MODEL_URL, new Response(buf.slice(0), { headers: { "Content-Type": "application/octet-stream" } }));
+  }
+  session = await ort.InferenceSession.create(new Uint8Array(buf), { executionProviders: ["wasm"] });
   return session;
 }
 
@@ -208,34 +300,79 @@ async function removeBackground(imageBitmap: ImageBitmap): Promise<ImageData> {
   mctx.putImageData(mimg, 0, 0);
 
   const W = imageBitmap.width, H = imageBitmap.height;
-  const rc = new OffscreenCanvas(W, H);
+  // Mask is stored at a capped resolution (long edge <= MASK_MAX_EDGE) to keep
+  // memory bounded in large batches — a 4000x3000 full-res mask is ~48MB each,
+  // which crashes the tab (Chrome "Aw, Snap") after a dozen images. The mask
+  // itself comes from a 320x320 model output, so upscaling to 2048 loses
+  // nothing meaningful; composite code scales it back up as needed.
+  const MASK_MAX_EDGE = 2048;
+  const scale = Math.min(1, MASK_MAX_EDGE / Math.max(W, H));
+  const mw = Math.max(1, Math.round(W * scale)), mh = Math.max(1, Math.round(H * scale));
+  const rc = new OffscreenCanvas(mw, mh);
   const rctx = rc.getContext("2d", { willReadFrequently: true })!;
-  rctx.drawImage(imageBitmap, 0, 0, W, H);
-  const rdata = rctx.getImageData(0, 0, W, H);
+  rctx.drawImage(imageBitmap, 0, 0, mw, mh);
+  const rdata = rctx.getImageData(0, 0, mw, mh);
 
-  const sc = new OffscreenCanvas(W, H);
+  const sc = new OffscreenCanvas(mw, mh);
   const sctx = sc.getContext("2d", { willReadFrequently: true })!;
   sctx.imageSmoothingEnabled = true;
-  sctx.drawImage(mc, 0, 0, W, H);
-  const sdata = sctx.getImageData(0, 0, W, H);
+  sctx.drawImage(mc, 0, 0, mw, mh);
+  const sdata = sctx.getImageData(0, 0, mw, mh);
 
-  for (let i = 0; i < W * H; i++) {
+  for (let i = 0; i < mw * mh; i++) {
     rdata.data[i * 4 + 3] = sdata.data[i * 4 + 3];
   }
 
   // Step 6: Force-clear full-res edge alpha — upscaling from 320×320 interpolates
   // edge values upward, leaving thin white/semi-transparent strips after compositing.
-  const EDGE = 3;
-  for (let x = 0; x < W; x++) {
+  // IMPORTANT: only clear pixels whose alpha is low/mid. Subjects that touch the
+  // image border (e.g. a watch strap running off the edge) have alpha ~255 there;
+  // clearing unconditionally used to erase them ("one side of the strap missing").
+  const EDGE = 3, KEEP_A = 204; // keep anything with alpha >= 0.8
+  const clearIf = (idx: number) => {
+    if (rdata.data[idx + 3] < KEEP_A) rdata.data[idx + 3] = 0;
+  };
+  for (let x = 0; x < mw; x++) {
     for (let e = 0; e < EDGE; e++) {
-      rdata.data[(e * W + x) * 4 + 3] = 0;
-      rdata.data[((H - 1 - e) * W + x) * 4 + 3] = 0;
+      clearIf((e * mw + x) * 4);
+      clearIf(((mh - 1 - e) * mw + x) * 4);
     }
   }
-  for (let y = 0; y < H; y++) {
+  for (let y = 0; y < mh; y++) {
     for (let e = 0; e < EDGE; e++) {
-      rdata.data[(y * W + e) * 4 + 3] = 0;
-      rdata.data[(y * W + (W - 1 - e)) * 4 + 3] = 0;
+      clearIf((y * mw + e) * 4);
+      clearIf((y * mw + (mw - 1 - e)) * 4);
+    }
+  }
+
+  // Step 7: tighten the alpha ramp + de-fringe. The mask upsamples from
+  // 320x320, so subject edges carry a several-px alpha gradient whose RGB is
+  // still the ORIGINAL photo background (gray stone etc.). Composited on a
+  // solid fill, those semi-alpha px blend gray+fill => mottled "spill" edges
+  // (mug-handle snowflake, strap-hole fuzz). Sample the corner bg once, then:
+  //   alpha < 28  -> 0          (kill faint speckle)
+  //   alpha > 200 -> 255        (solid interior, crisp edge)
+  //   in between  -> un-mix the bg color out of RGB (de-fringe)
+  {
+    const rd = rdata.data, n = mw * mh;
+    let sR = 0, sG = 0, sB = 0, sN = 0;
+    const corners: [number, number][] = [[2, 2], [mw - 3, 2], [2, mh - 3], [mw - 3, mh - 3]];
+    for (const [cx, cy] of corners) {
+      const idx = (cy * mw + cx) * 4;
+      sR += rd[idx]; sG += rd[idx + 1]; sB += rd[idx + 2]; sN++;
+    }
+    sR /= sN; sG /= sN; sB /= sN;
+    const LOW = 28, HIGH = 200;
+    for (let i = 0; i < n; i++) {
+      const a = rd[i * 4 + 3];
+      if (a === 0 || a === 255) continue;
+      if (a < LOW) { rd[i * 4 + 3] = 0; continue; }
+      if (a > HIGH) { rd[i * 4 + 3] = 255; continue; }
+      // de-fringe: remove the estimated bg contribution from RGB
+      const t = a / 255;
+      rd[i * 4]     = Math.max(0, Math.min(255, Math.round((rd[i * 4]     - sR * (1 - t)) / t)));
+      rd[i * 4 + 1] = Math.max(0, Math.min(255, Math.round((rd[i * 4 + 1] - sG * (1 - t)) / t)));
+      rd[i * 4 + 2] = Math.max(0, Math.min(255, Math.round((rd[i * 4 + 2] - sB * (1 - t)) / t)));
     }
   }
 
@@ -486,6 +623,8 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
   const [customColor, setCustomColor] = useState("#0e8a5f");
   const [isProcessing, setIsProcessing] = useState(false);
   const [modelLoading, setModelLoading] = useState(false);
+  const [modelProgress, setModelProgress] = useState(0); // MB downloaded
+  const [modelError, setModelError] = useState(false);
   // Studio mode: editable variant colors
   const [variantColors, setVariantColors] = useState<Array<{ key: string; label: string; color: string }>>(
     isShowcase ? [...SHOWCASE_VARIANTS] : []
@@ -556,10 +695,13 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
     if (isProcessing) return;
     setIsProcessing(true);
     setModelLoading(true);
-    try { await loadModel(); setModelLoading(false); } catch (e) { setIsProcessing(false); setModelLoading(false); return; }
+    setModelProgress(0);
+    try { await loadModel((mb) => setModelProgress(mb)); setModelLoading(false); } catch (e) { setModelError(true); setIsProcessing(false); setModelLoading(false); return; }
 
     const pending = images.filter((i) => i.status === "queued" || i.status === "error");
-    const concurrency = Math.min(navigator.hardwareConcurrency - 1, 4);
+    // Cap at 2 concurrent workers: each holds several full-canvas buffers, and
+    // 4+ workers spike memory enough to crash the tab on large batches.
+    const concurrency = Math.min(Math.max(1, navigator.hardwareConcurrency - 1), 2);
     const queue = [...pending];
     const modes = [...selectedModes];
     const workers: Promise<void>[] = [];
@@ -781,7 +923,11 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
             </button>
           ) : isProcessing ? (
             <button className="bg-gray-600 text-gray-300 px-5 py-2 rounded-lg font-semibold cursor-not-allowed text-sm" disabled>
-              {modelLoading ? "Loading model…" : `Processing ${completed}/${total}…`}
+              {modelError
+                ? "Model failed — check network and retry"
+                : modelLoading
+                  ? (modelProgress > 0 ? `Loading model… ${modelProgress}/42 MB` : "Loading model…")
+                  : `Processing ${completed}/${total}…`}
             </button>
           ) : (
             <div className="flex gap-2 items-center">

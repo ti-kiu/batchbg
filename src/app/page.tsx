@@ -16,9 +16,7 @@ export const metadata: Metadata = {
 /* ── Shared styles ── */
 
 const checkerboardBg: React.CSSProperties = {
-  backgroundImage:
-    "conic-gradient(#e0e0e0 25%, #ffffff 25% 50%, #e0e0e0 50% 75%, #ffffff 75%)",
-  backgroundSize: "16px 16px",
+  backgroundImage: "linear-gradient(180deg, #f4efe7 0%, #e6ddd0 100%)",
 };
 
 /* ── SVG icons for How It Works ── */
@@ -159,16 +157,14 @@ export default function Home() {
               </p>
             </div>
             <div
-              className="rounded-2xl shadow-card overflow-hidden p-4"
+              className="rounded-2xl shadow-card overflow-hidden"
               style={checkerboardBg}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/demo/product-after.jpg?v=2"
-                alt="Product cutout on transparent background made with the bulk background remover"
-                width={900}
-                height={550}
-                className="w-full rounded-lg"
+              <CompareSlider
+                beforeSrc="/demo/handbag-before.jpg"
+                afterSrc="/demo/handbag-after.jpg"
+                beforeAlt="Brown leather handbag on a beige armchair with home interior background"
+                afterAlt="Leather handbag after background removal, straps and hardware intact on transparent background"
               />
             </div>
           </div>
@@ -178,12 +174,14 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div
-              className="rounded-2xl shadow-card overflow-hidden p-4 order-2 lg:order-1"
+              className="rounded-2xl shadow-card overflow-hidden order-2 lg:order-1"
               style={checkerboardBg}
             >
               <CompareSlider
-                beforeSrc="/demo/portrait-before.jpg"
-                afterSrc="/demo/portrait-after.jpg"
+                beforeSrc="/demo/watch-before-slider.jpg"
+                afterSrc="/demo/watch-after-slider.jpg"
+                beforeAlt="Smartwatch product photo on dark slate background"
+                afterAlt="Watch after background removal, strap details intact on transparent background"
               />
             </div>
             <div className="order-1 lg:order-2">
@@ -221,7 +219,7 @@ export default function Home() {
               </p>
             </div>
             <div
-              className="rounded-2xl shadow-card overflow-hidden p-4"
+              className="rounded-2xl shadow-card overflow-hidden"
               style={checkerboardBg}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

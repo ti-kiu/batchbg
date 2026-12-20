@@ -38,7 +38,7 @@ export default function Terms() {
         </div>
         <div>
           <h2 className="font-heading text-xl font-semibold text-ink mb-2">4. Intellectual Property</h2>
-          <p>The BatchBG website, code, and design are protected by copyright. The AI model (u2netp) is open source under the Apache 2.0 license. All trademarks and logos on this site are the property of their respective owners.</p>
+          <p>The BatchBG website, code, and design are protected by copyright. The AI model (Silueta, ISNet architecture) is open source under the Apache 2.0 license. All trademarks and logos on this site are the property of their respective owners.</p>
           <p className="mt-2">You retain all rights to images you process through BatchBG. We claim no ownership or license over your content.</p>
         </div>
         <div>
