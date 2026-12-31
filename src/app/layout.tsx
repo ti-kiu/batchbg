@@ -147,6 +147,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><a href="/privacy/" className="hover:text-ink">Privacy Policy</a></li>
                   <li><a href="/terms/" className="hover:text-ink">Terms of Service</a></li>
                   <li><a href="/contact/" className="hover:text-ink">Contact</a></li>
+                  <li><a href="/how-we-test/" className="hover:text-ink">How We Test</a></li>
+                  <li><a href="/troubleshooting/" className="hover:text-ink">Troubleshooting</a></li>
                 </ul>
               </div>
               <div>

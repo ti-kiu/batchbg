@@ -82,6 +82,11 @@ export default function Privacy() {
           <p className="mt-2"><strong>Email:</strong> privacy@batchbg.com</p>
           <p><strong>Response time:</strong> Within 30 days of receiving your request.</p>
         </div>
+
+        <h2 id="personalized-advertising" className="text-2xl font-bold text-ink mt-10 mb-4">Personalized Advertising &amp; Opt-Out</h2>
+        <p className="text-sub leading-relaxed mb-4">
+          Google and its advertising partners may use cookies or device identifiers to serve ads based on your prior visits to this site or other websites (interest-based advertising). You can opt out of personalized advertising at any time via <a href="https://adssettings.google.com/" className="text-accent hover:underline" rel="noopener noreferrer">Google Ads Settings</a> or the <a href="https://optout.networkadvertising.org/" className="text-accent hover:underline" rel="noopener noreferrer">Network Advertising Initiative opt-out page</a>.
+        </p>
       </div>
     </article>
     </>

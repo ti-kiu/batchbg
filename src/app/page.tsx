@@ -195,6 +195,9 @@ export default function Home() {
                 No server upload, no account required, no data collection.
                 The segmentation model loads once and stays on your machine —
                 a permanent free tool with no usage caps.
+                Images never leave your device; anonymous usage analytics and
+                third-party ad partners (including Google) may use cookies —{" "}
+                <a href="/privacy/" className="text-accent hover:underline">see our Privacy Policy</a>.
               </p>
             </div>
           </div>

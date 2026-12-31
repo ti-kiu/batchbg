@@ -47,6 +47,13 @@ export default function About() {
           For product support, privacy questions, or partnerships, use the <a href="/contact/" className="text-accent hover:underline">contact page</a> or email <a href="mailto:support@batchbg.com" className="text-accent hover:underline">support@batchbg.com</a> (privacy matters: <a href="mailto:privacy@batchbg.com" className="text-accent hover:underline">privacy@batchbg.com</a>). We reply to every email within 1–2 business days.
         </p>
       </section>
+
+      <section className="mb-8">
+        <h2 className="font-heading font-semibold text-xl text-ink mb-3">Editorial &amp; Testing Standards</h2>
+        <p className="text-sub leading-relaxed">
+          BatchBG is independently built and maintained by Lumi (GitHub: ti-kiu) for e-commerce sellers, designers, and developers who need fast, private batch image processing. Every guide and platform specification on this site is checked against official marketplace documentation and tested in real desktop browsers before publication. Content is reviewed whenever marketplace rules or our local WebAssembly model pipeline changes.
+        </p>
+      </section>
     </main>
     </>
   );
