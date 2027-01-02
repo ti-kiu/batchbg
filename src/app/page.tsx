@@ -192,7 +192,7 @@ export default function Home() {
               </h2>
               <p className="text-[#54616C] leading-relaxed">
                 All inference runs locally in your browser via WebAssembly.
-                No server upload, no account required, no data collection.
+                No server upload, no account required.
                 The segmentation model loads once and stays on your machine —
                 a permanent free tool with no usage caps.
                 Images never leave your device; anonymous usage analytics and
