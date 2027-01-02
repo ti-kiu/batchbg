@@ -626,6 +626,15 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
   const [modelLoading, setModelLoading] = useState(false);
   const [modelProgress, setModelProgress] = useState(0); // MB downloaded
   const [modelError, setModelError] = useState(false);
+  const [startedAt, setStartedAt] = useState(0); // ms timestamp when process clicked
+  // Per-image elapsed seconds for live "Removing…" feedback on cards.
+  const [nowTick, setNowTick] = useState(0);
+  const nowTickRef = useRef(0);
+  useEffect(() => {
+    if (!isProcessing) return;
+    nowTickRef.current = setInterval(() => setNowTick((t) => t + 1), 1000) as unknown as number;
+    return () => clearInterval(nowTickRef.current);
+  }, [isProcessing]);
   // Studio mode: editable variant colors
   const [variantColors, setVariantColors] = useState<Array<{ key: string; label: string; color: string }>>(
     isShowcase ? [...SHOWCASE_VARIANTS] : []
@@ -730,6 +739,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
   const processQueue = useCallback(async () => {
     if (isProcessing) return;
     recordSiteEvent("task_start", { path: window.location.pathname });
+    setStartedAt(Date.now());
     setIsProcessing(true);
     setModelLoading(true);
     setModelProgress(0);
@@ -989,7 +999,7 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
                 ? "Model failed — check network and retry"
                 : modelLoading
                   ? (modelProgress > 0 ? `Loading model… ${modelProgress}/42 MB` : "Loading model…")
-                  : `Processing ${completed}/${total}…`}
+                  : `Removing background… ${completed}/${total}`}
             </button>
           ) : (
             <div className="flex gap-2 items-center">
@@ -1011,7 +1021,18 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
               <div key={img.id} className={`rounded-lg border-2 overflow-hidden bg-white transition-all ${img.status === "done" ? "border-green" : img.status === "processing" ? "border-blue" : img.status === "error" ? "border-red bg-red-bg" : "border-line"}`}>
                 <div className={`aspect-square relative ${img.status === "done" && img.previewMode === "transparent" ? "checkerboard" : "bg-white"}`}>
                   <img src={displayUrl} alt={img.file.name} className="w-full h-full object-contain" />
-                  {img.status === "processing" && <div className="absolute inset-0 bg-black/20 flex items-center justify-center"><div className="w-10 h-10 border-3 border-white border-t-transparent rounded-full animate-spin" /></div>}
+                  {img.status === "processing" && (
+                    <div className="absolute inset-0 bg-black/25 flex flex-col items-center justify-center gap-2">
+                      <div className="w-10 h-10 border-3 border-white border-t-transparent rounded-full animate-spin" />
+                      <span className="text-white text-xs font-semibold drop-shadow">
+                        {modelLoading
+                          ? modelProgress > 0
+                            ? `Loading model… ${modelProgress}/42 MB`
+                            : "Loading model…"
+                          : `${Math.floor((Date.now() - startedAt) / 1000)}s`}
+                      </span>
+                    </div>
+                  )}
                   {img.status === "queued" && <div className="absolute inset-0 bg-black/10 flex items-center justify-center text-sub text-xs font-medium">Queued</div>}
                 </div>
                 {img.status === "done" && hasVariants && (
@@ -1033,8 +1054,8 @@ export default function BackgroundRemoverTool({ config }: { config?: ToolConfig 
                   )}
                   <div className="flex items-center justify-between mt-1">
                     <span className={`text-xs font-semibold ${img.status === "done" ? "text-green" : img.status === "processing" ? "text-blue" : img.status === "error" ? "text-red" : "text-sub"}`}>
-                      {!isAudit && (img.status === "done" ? "✓ Done" : img.status === "processing" ? "Processing…" : img.status === "error" ? "✕ Failed" : "Queued")}
-                      {isAudit && (img.status === "processing" ? "Processing…" : img.status === "error" ? "✕ Failed" : img.status === "queued" ? "Queued" : "")}
+                      {!isAudit && (img.status === "done" ? "✓ Done" : img.status === "processing" ? (modelLoading ? "Loading model…" : "Removing background…") : img.status === "error" ? "✕ Failed" : "Queued")}
+                      {isAudit && (img.status === "processing" ? (modelLoading ? "Loading model…" : "Removing background…") : img.status === "error" ? "✕ Failed" : img.status === "queued" ? "Queued" : "")}
                     </span>
                     {img.status === "done" && <button className="text-xs text-green hover:underline font-medium" onClick={() => downloadSingle(img)}>↓ Save</button>}
                     {img.status === "error" && <button className="text-xs text-blue hover:underline" onClick={() => retrySingle(img)}>↻ Retry</button>}
